@@ -124,9 +124,97 @@
 
   footer { position: relative; z-index: 1; padding: 26px 16px max(40px, env(safe-area-inset-bottom)); text-align: center; color: var(--faint); font-size: 13px; }
   @media (prefers-reduced-motion: reduce) { .board i, .next::before, .mystar, .myline, .stop.on .star::after { animation: none; } .sign, .star::before { transition: none; } }
+
+  /* ---------- 立体の表示 (html.is3d のとき)。部品は #x3d、動きは /js/line3d.js ---------- */
+  #x3d { display: none; }
+  html.is3d { --gold: #FFD98A; --sc: #FFD98A; }
+  html.is3d, html.is3d body { background: #050914; }
+  html.is3d body { overscroll-behavior-y: none; }
+  html.is3d #x3d { display: block; }
+  html.is3d .sky, html.is3d .bar, html.is3d body > .board, html.is3d main, html.is3d footer, html.is3d .mine { display: none; }
+  #x-gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  #x-spacer { height: 300vh; }
+  .xui { position: fixed; left: 0; right: 0; z-index: 3; pointer-events: none; }
+  .xtop { top: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: max(12px, env(safe-area-inset-top)) 16px 0; }
+  .xbrand { font-family: var(--font-en); font-weight: 800; letter-spacing: .04em; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .xbrand i { width: 12px; height: 11px; background: var(--niko); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .xtools { display: flex; gap: 8px; pointer-events: auto; }
+  .xpill { font: inherit; font-size: 12.5px; font-weight: 700; color: var(--sub); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(5, 9, 20, .6); cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .xpill[aria-pressed="true"] { color: #1B1405; background: var(--gold); border-color: transparent; }
+  .xpill[hidden] { display: none; }
+  .xdots { top: 50%; left: auto; right: 10px; width: auto; transform: translateY(-50%); display: grid; gap: 14px; pointer-events: auto; }
+  .xdots button { width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .xdots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--c); transition: transform .3s, background .3s, box-shadow .3s; }
+  .xdots button.on i { background: var(--c); transform: scale(1.35); box-shadow: 0 0 12px var(--c); }
+  .xfps { top: calc(max(12px, env(safe-area-inset-top)) + 84px); display: flex; justify-content: flex-end; padding: 0 16px; opacity: .7; font-family: var(--font-en); font-size: 11.5px; color: var(--sub); }
+  .xfps[hidden] { display: none; }
+  .xboard { top: calc(max(12px, env(safe-area-inset-top)) + 40px); display: flex; justify-content: center; padding: 0 16px; }
+  .xboard p { display: flex; align-items: center; gap: 10px; margin: 0; max-width: 100%; padding: 8px 14px; border-radius: 12px; background: rgba(4, 7, 15, .66); border: 1px solid var(--line); font-size: 13px; color: var(--sub); white-space: nowrap; overflow: hidden; }
+  .xboard i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); box-shadow: 0 0 10px var(--sc); }
+  .xboard b { flex: none; font-family: var(--font-en); font-weight: 800; font-size: 12px; letter-spacing: .2em; color: var(--niko); }
+  .xboard span { overflow: hidden; text-overflow: ellipsis; }
+  /* はじめの見出し。発車して最初の駅に着くと消える */
+  .xtitle { top: calc(max(12px, env(safe-area-inset-top)) + 96px); padding: 0 20px; text-align: center; transition: opacity .7s, transform .7s; text-shadow: 0 2px 18px rgba(3, 6, 14, .9); }
+  .xtitle.off { opacity: 0; transform: translateY(-10px); }
+  .xtitle b { display: block; font-size: clamp(28px, 8.4vw, 46px); font-weight: 900; line-height: 1.3; letter-spacing: .02em; }
+  .xtitle span { display: block; max-width: 30em; margin: 10px auto 0; font-size: 14.5px; line-height: 1.75; color: var(--sub); }
+  /* 駅の案内。奥から手前にせり出す */
+  .xdock { bottom: 0; padding: 0 16px max(20px, env(safe-area-inset-bottom)); perspective: 900px; display: flex; justify-content: center; }
+  .xcard { width: 100%; max-width: 440px; padding: 18px 20px 16px; border-radius: 22px; background: linear-gradient(180deg, rgba(20, 30, 62, .9), rgba(8, 13, 30, .94)); border: 1.5px solid color-mix(in srgb, var(--sc) 60%, transparent); box-shadow: 0 18px 60px color-mix(in srgb, var(--sc) 16%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    opacity: 0; transform: translate3d(0, 30px, -420px) rotateX(18deg); transition: opacity .5s, transform .7s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+  .xcard.on { opacity: 1; transform: none; pointer-events: auto; }
+  .xno { display: flex; align-items: baseline; gap: 10px; margin: 0; font-family: var(--font-en); font-weight: 800; color: var(--sc); }
+  .xno b { font-size: 40px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--sc); }
+  .xno span { font-size: 12px; letter-spacing: .28em; }
+  .xcard h2 { margin: 6px 0 6px; font-size: clamp(22px, 6.4vw, 28px); font-weight: 900; line-height: 1.3; }
+  .xcard p.xd { margin: 0 0 14px; font-size: 15px; line-height: 1.75; color: var(--sub); }
+  .xgo { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 900; font-size: 16px; color: #1B1405; background: var(--sc); }
+  .xgo[hidden] { display: none; }
+  .xhint { bottom: max(18px, env(safe-area-inset-bottom)); padding: 0 16px; text-align: center; font-size: 13px; line-height: 1.7; color: var(--sub); transition: opacity .4s; }
+  .xhint.off { opacity: 0; }
+  .xhint small { display: block; margin-top: 4px; font-size: 11.5px; opacity: .8; }
+  .xhint a { color: inherit; pointer-events: auto; padding: 8px 4px; }
+  .xhint.off a { pointer-events: none; }
+  footer a { color: var(--sub); margin-left: 12px; }
 </style>
+<script>
+/* 立体で見せるか、文字で見せるかを、描く前に決める。立体が使えない端末、動きを減らす設定、?flat=1 のときは文字の表示 */
+(function () {
+  var ok = false;
+  try { var c = document.createElement('canvas'); ok = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) {}
+  if (ok && !/[?&]flat=1/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'noModule' in HTMLScriptElement.prototype) document.documentElement.classList.add('is3d');
+})();
+</script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
 </head>
 <body>
+<!-- 立体の表示。使えない端末では出さず、下の文字の表示を見せる -->
+<div id="x3d">
+  <canvas id="x-gl" aria-label="星空の中を、列車が駅へ走る立体の場面"></canvas>
+  <div id="x-spacer"></div>
+  <div class="xui xtop">
+    <span class="xbrand"><i></i>tetra2585</span>
+    <span class="xtools">
+      <button class="xpill" id="x-tilt" type="button" hidden>傾きで見る</button>
+      <button class="xpill" id="x-snd" type="button" aria-pressed="false">♪ 音 OFF</button>
+    </span>
+  </div>
+  <nav class="xui xdots" id="x-dots" aria-label="駅"></nav>
+  <div class="xui xfps" id="x-fps" hidden></div>
+  <div class="xui xboard"><p><i></i><b>TETRA LINE</b><span id="x-say" aria-live="polite">まもなく、発車します</span></p></div>
+  <div class="xui xtitle" id="x-title" aria-hidden="true"><b>星をめぐる、<br>ひとつの路線。</b><span>法人向けの採用コンテンツ制作と、iPhone アプリの開発を行っています。気になる駅で、降りてください。</span></div>
+  <div class="xui xdock">
+    <div class="xcard" id="x-card">
+      <p class="xno"><b id="x-c-no">01</b><span>STATION</span></p>
+      <h2 id="x-c-name"></h2>
+      <p class="xd" id="x-c-desc"></p>
+      <a class="xgo" id="x-c-go" href="#"></a>
+    </div>
+  </div>
+  <div class="xui xhint" id="x-hint">スクロールで、次の駅へ。夜空と列車は、タップできます。<small>© 2026 KEISUKE TOMONAGA　<a href="/?flat=1">文字で見る</a></small></div>
+</div>
 <div class="sky" id="sky" aria-hidden="true"><div class="milky"></div><canvas id="stars"></canvas></div>
 
 <header class="bar">
@@ -170,10 +258,13 @@
   </ol>
 </main>
 
-<footer>© 2026 KEISUKE TOMONAGA</footer>
+<footer>© 2026 KEISUKE TOMONAGA<a id="to3d" href="/" hidden>立体で見る</a></footer>
 
 <script>
-(function () {
+/* 文字の表示。立体が使えるときは動かさない (立体の読み込みに失敗したら、あとから呼ぶ) */
+window.__flat = function () {
+  if (document.documentElement.classList.contains('is3d')) return;
+  if (/[?&]flat=1/.test(location.search)) document.getElementById('to3d').hidden = false;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NS = 'http://www.w3.org/2000/svg';
   var route = document.getElementById('route');
@@ -470,7 +561,14 @@
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { skyBuild(); skyDraw(0); build(); }, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   if (!calm) requestAnimationFrame(loop);
-})();
+};
+window.__flat();
+</script>
+<script type="module">
+if (document.documentElement.classList.contains('is3d')) {
+  if (/[?&]fps=1/.test(location.search)) document.getElementById('x-fps').hidden = false;
+  import('/js/line3d.js').catch(function (e) { console.warn('3D を開けませんでした。文字の表示に戻します', e); document.documentElement.classList.remove('is3d'); window.__flat(); });
+}
 </script>
 </body>
 </html>
