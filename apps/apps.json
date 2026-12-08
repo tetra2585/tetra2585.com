@@ -1,0 +1,249 @@
+{
+  "provider": "128537158",
+  "apps": [
+    {
+      "id": "miveliq",
+      "name": "Miveliq",
+      "storeId": "6823613421",
+      "icon": "icons/miveliq.jpg",
+      "mascot": "assets/fogule.png",
+      "screens": [
+        "home",
+        "reward",
+        "journey"
+      ],
+      "support": "https://tetra2585.github.io/miveliq/",
+      "ja": {
+        "tagline": "顔トレでスマホ時間をコントロール",
+        "desc": "つい開いてしまうアプリに、やさしいロックを。笑顔キープなどの顔トレをクリアすると、少しの間だけ使えます。キャラクターのフォーグルが、毎日を応援します。",
+        "feats": [
+          [
+            "🙂",
+            "笑顔キープ・ウインク・あいうお体操など、全17種目の顔トレ"
+          ],
+          [
+            "🔒",
+            "よく開くアプリを、時間帯ごとにロック"
+          ],
+          [
+            "📱",
+            "カメラの映像は iPhone の中だけで処理"
+          ]
+        ],
+        "price": "年額プランは7日間無料でお試しいただけます",
+        "mascotAlt": "フォーグル",
+        "niko": "つい開いちゃうアプリは、笑顔で解除。…ニコもやってみた。意外と効く。"
+      },
+      "en": {
+        "tagline": "Unlock apps with face workouts",
+        "desc": "Put a gentle lock on the apps you keep opening. Clear a quick face workout — like holding a smile — to use them for a little while, with Fogule cheering you on every day.",
+        "feats": [
+          [
+            "🙂",
+            "17 face workouts: smile hold, winks, vowel shapes and more"
+          ],
+          [
+            "🔒",
+            "Lock the apps you overuse, on a schedule"
+          ],
+          [
+            "📱",
+            "Camera video stays on your iPhone"
+          ]
+        ],
+        "price": "Try the yearly plan free for 7 days",
+        "mascotAlt": "Fogule",
+        "niko": "Smile to unlock the apps you keep opening. I tried it. It works."
+      },
+      "theme": {
+        "glow": "rgba(205,184,255,.45)",
+        "tint": "rgba(205,184,255,.30)",
+        "accent": "#B79BFF",
+        "accent2": "#F5C77A"
+      }
+    },
+    {
+      "id": "lovow",
+      "name": "LOVOW",
+      "storeId": "6818636846",
+      "icon": "icons/lovow.jpg",
+      "mascot": "assets/fuwari.png",
+      "screens": [
+        "home",
+        "done",
+        "calendar"
+      ],
+      "support": "https://tetra2585.github.io/lovow-legal/",
+      "ja": {
+        "tagline": "ふたりの約束アプリ",
+        "desc": "大切に思っているのに、うまく伝わらない。LOVOW は、その気持ちを「小さな行動」に変えるアプリです。先に宣言して、できた瞬間を Memory として残せます。",
+        "feats": [
+          [
+            "💜",
+            "「コーヒーを淹れる」など、相手のための小さな約束"
+          ],
+          [
+            "🎁",
+            "サプライズや、言えなかった「ありがとう」を届ける"
+          ],
+          [
+            "📅",
+            "ふたりの毎日が、カレンダーに積み重なる"
+          ]
+        ],
+        "price": "無料でダウンロード",
+        "mascotAlt": "フワリ",
+        "niko": "気持ちを「小さな行動」に変える。言うだけより、ずっと伝わる。"
+      },
+      "en": {
+        "tagline": "Love in little actions",
+        "desc": "You care about someone, but it doesn’t always come across. LOVOW turns that feeling into small, real actions: decide what you’ll do, do it, and keep the moment as a Memory.",
+        "feats": [
+          [
+            "💜",
+            "Small promises like “make them coffee”"
+          ],
+          [
+            "🎁",
+            "Surprises and the thank-yous you never said"
+          ],
+          [
+            "📅",
+            "Your days together, filling a calendar"
+          ]
+        ],
+        "price": "Free download",
+        "mascotAlt": "Fuwari",
+        "niko": "Turn \"I care\" into one small action. It lands better than words."
+      },
+      "theme": {
+        "glow": "rgba(143,227,208,.38)",
+        "tint": "rgba(143,227,208,.22)",
+        "accent": "#8B74FF",
+        "accent2": "#8FE3D0"
+      }
+    },
+    {
+      "id": "toviqu",
+      "name": "TOVIQU",
+      "storeId": "6826421277",
+      "ja": {
+        "tagline": "勤務中のスマホは、キツネが見張る",
+        "desc": "決めた勤務時間のあいだ、気が散るアプリを自動で封印。おすすめは「許可したアプリ以外を、すべて封印」。緊急時はいつでも待たずに解除でき、集中した時間はキツネの冒険のエネルギーになります。",
+        "feats": [
+          [
+            "🔒",
+            "勤務時間に合わせて、アプリを自動で封印"
+          ],
+          [
+            "🚨",
+            "緊急解除はいつでもすぐ。電話・緊急通報は制限されません"
+          ],
+          [
+            "🦊",
+            "集中した時間で、キツネの番人と冒険"
+          ]
+        ],
+        "price": "PRO は最初の1週間無料でお試しいただけます（対象の方のみ）。買い切りプランもあります",
+        "mascotAlt": "キツネの番人",
+        "niko": "仕事中のスマホは、キツネが封印。緊急のときは、すぐ解ける。"
+      },
+      "en": {
+        "tagline": "A fox guards your phone at work",
+        "desc": "Distracting apps are sealed automatically during the work hours you set — or everything except the apps you allow. Emergency unlock is always instant, and your focus time powers the Fox Guardian's adventure.",
+        "feats": [
+          [
+            "🔒",
+            "Apps sealed automatically during your work hours"
+          ],
+          [
+            "🚨",
+            "Emergency unlock is always instant; calls are never blocked"
+          ],
+          [
+            "🦊",
+            "Turn focus time into an adventure with the Fox Guardian"
+          ]
+        ],
+        "price": "Try PRO free for 7 days (eligible users). A lifetime option is also available",
+        "mascotAlt": "the Fox Guardian",
+        "niko": "A fox seals your distractions while you work. Emergencies unlock instantly."
+      },
+      "theme": {
+        "glow": "rgba(255,150,80,.42)",
+        "tint": "rgba(255,150,80,.26)",
+        "accent": "#FF9A4D",
+        "accent2": "#F5C77A"
+      },
+      "icon": "icons/toviqu.jpg",
+      "screens": [
+        "home",
+        "emergency",
+        "adventure"
+      ],
+      "support": "https://tetra2585.github.io/toviqu/support.html",
+      "mascot": "assets/toviqu-mascot.png"
+    },
+    {
+      "id": "pashlo",
+      "name": "PASHLO",
+      "storeId": "6829155970",
+      "ja": {
+        "tagline": "「はい、チーズ！」はアプリが言う",
+        "desc": "アプリが「はーい、チーズ！」と声をかけて、合図のすぐあとに自動でシャッター。撮る前後の動きも動画で残るので、写真になる瞬間までが1本の作品になります。撮影の舞台裏まで見せる「舞台裏」モードも。",
+        "feats": [
+          [
+            "📣",
+            "声の合図で、全員そろってからパシャ"
+          ],
+          [
+            "🎬",
+            "撮影の前後も動画で残して、1本の作品に"
+          ],
+          [
+            "📱",
+            "撮影・編集・保存は iPhone の中だけ"
+          ]
+        ],
+        "price": "撮影・編集・保存は無料。Pro の月額プランは7日間無料でお試しいただけます",
+        "mascotAlt": "バディ",
+        "niko": "「はーい、チーズ！」はアプリが言う。撮る前後まで、1本の作品になる。"
+      },
+      "en": {
+        "tagline": "The app says “Say cheese!”",
+        "desc": "PASHLO calls out “Say cheese!” and takes the photo right after the cue. It keeps the moments before and after the shot too, so every photo becomes a short clip — with a Behind the Scenes mode for the bloopers.",
+        "feats": [
+          [
+            "📣",
+            "A voice cue so everyone’s ready"
+          ],
+          [
+            "🎬",
+            "The moments before and after, in one clip"
+          ],
+          [
+            "📱",
+            "Shooting, editing and saving stay on your iPhone"
+          ]
+        ],
+        "price": "Shooting, editing and saving are included. Try Pro monthly free for 7 days",
+        "mascotAlt": "Buddy",
+        "niko": "The app calls \"Say cheese!\" and keeps the moments around the shot."
+      },
+      "theme": {
+        "glow": "rgba(255,201,74,.38)",
+        "tint": "rgba(255,201,74,.22)",
+        "accent": "#FFC94A",
+        "accent2": "#FF5DA2"
+      },
+      "icon": "icons/pashlo.jpg",
+      "screens": [
+        "work",
+        "camera",
+        "color"
+      ],
+      "support": "https://tetra2585.github.io/pashlo-legal/support/",
+      "mascot": "assets/pashlo-mascot.png"
+    }
+  ]
+}
