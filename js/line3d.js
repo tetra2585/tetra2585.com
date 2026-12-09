@@ -498,7 +498,16 @@ function tick(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; advance(dt); draw(dt);
   requestAnimationFrame(tick);
 }
-let left = 0;
+let left = 0, leaving = 0;
+// 駅の案内を押したら、列車が発車し、駅名の幕が出てからページを移る
+$('c-go').addEventListener('click', (e) => {
+  const st = STOPS[shown]; if (!st || !st.href || !window.__tlVeil || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault(); if (leaving) return; leaving = 1;
+  say(st.no + ' ' + st.name + ' へ'); target = dist + 45;
+  setTimeout(() => window.__tlVeil.depart(st, () => { location.href = st.href; }), 520);
+});
+// 戻るボタンで帰ってきたら、幕を外して駅に戻す
+addEventListener('pageshow', (e) => { if (!e.persisted || !leaving) return; leaving = 0; window.__tlVeil.clear(); target = scrollTarget(); let best = 0; STOPS.forEach((s, i) => { if (Math.abs(s.d - target) < Math.abs(STOPS[best].d - target)) best = i; }); dist = target = STOPS[best].d; vel = 0; });
 function advance(dt) {
   time += dt;
   if (intro > 0) intro = Math.max(0, intro - dt / 4.2);
@@ -506,7 +515,7 @@ function advance(dt) {
   const hold = intro > .55 ? 0 : 1, gap = (target - dist) * hold, want = Math.max(-26, Math.min(26, gap * 1.4)); vel += (want - vel) * Math.min(1, dt * 2.2); dist += vel * dt;
   const near = STOPS.findIndex((s) => Math.abs(s.d - dist) < .5), arrived = near >= 0 && Math.abs(vel) < .7 && Math.abs(target - STOPS[near].d) < .5;
   if (arrived && !wasArrived) { arrivedAt = near; say(near < 2 ? STOPS[near].no + ' ' + STOPS[near].name + ' に到着' : 'この先は、建設中です'); showCard(near); bell(); for (let i = 0; i < 6; i++) setTimeout(() => puff(.8), i * 70); for (let i = 0; i < 5; i++) setTimeout(steam, i * 90); dotBtns.forEach((b, j) => b.classList.toggle('on', j === near)); }
-  if (!arrived && wasArrived) { showCard(-1); const nx = STOPS.find((s) => (target > dist ? s.d > dist + 1 : s.d < dist - 1)); say(nx && nx.href ? '次は ' + nx.no + ' ' + nx.name : '発車します'); whistle(); for (let i = 0; i < 7; i++) setTimeout(steam, i * 80); dotBtns.forEach((b) => b.classList.remove('on')); }
+  if (!arrived && wasArrived) { showCard(-1); const nx = STOPS.find((s) => (target > dist ? s.d > dist + 1 : s.d < dist - 1)); if (!leaving) say(nx && nx.href ? '次は ' + nx.no + ' ' + nx.name : '発車します'); whistle(); for (let i = 0; i < 7; i++) setTimeout(steam, i * 80); dotBtns.forEach((b) => b.classList.remove('on')); }
   if (intro > 0 && intro < .55 && !left) { left = 1; say('次は ' + STOPS[0].no + ' ' + STOPS[0].name); for (let i = 0; i < 7; i++) setTimeout(steam, i * 80); }
   wasArrived = arrived;
   look += ((arrived ? 1 : 0) - look) * Math.min(1, dt * 1.5);
