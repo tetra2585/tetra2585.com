@@ -494,6 +494,10 @@
   .band::before { content: ""; display: block; width: 1px; height: 44px; margin: 0 auto 16px; background: linear-gradient(transparent, var(--niko)); }
   .kicker::before { content: "×"; margin-right: .7em; font-weight: 800; }
   .band h2 { margin: 8px 0 6px; font-weight: 900; font-size: clamp(26px, 7vw, 44px); line-height: 1.25; }
+  .line3d { display: none; max-width: 760px; margin: 18px auto 0; }
+  .line3d.on { display: block; }
+  .line3d canvas { display: block; width: 100%; height: clamp(210px, 56vw, 400px); border-radius: 18px; border: 1px solid var(--line); background: #050914; touch-action: pan-y; }
+  .line-back { display: inline-block; margin-top: 16px; padding: 8px 6px; font-weight: 700; font-size: 14.5px; color: var(--sub); text-decoration: none; }
   .band p.note { margin: 0 auto; max-width: 26em; color: var(--sub); font-size: 15px; }
   .band .pick { opacity: 1; animation: none; margin-top: 20px; }
   .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: end center; background: rgba(5, 5, 14, .7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: fade .3s forwards; }
@@ -548,6 +552,9 @@
   }
 </style>
 <script src="/js/arrive.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -587,6 +594,15 @@
     <a class="you-saw" id="you-saw" hidden></a>
     <button type="button" class="pick" data-quiz><i class="tri"></i><span data-t="pick"></span></button>
     <a class="scroll-hint" href="#about"><i></i><span data-t="scroll"></span></a>
+  </section>
+
+  <!-- 02 の駅。立体が使える端末だけ、列車が駅に着く窓を出す (動きは /js/line3d.js。tetra2585.com のトップと同じ部品) -->
+  <section class="band" id="line">
+    <p class="kicker reveal">TETRA LINE</p>
+    <h2 class="reveal" style="--d:.06s" data-t="lineTitle"></h2>
+    <p class="note reveal" style="--d:.1s" data-t="lineNote"></p>
+    <div class="line3d reveal" id="line3d" style="--d:.14s"><canvas id="x-gl" role="img" aria-label="TETRA LINE"></canvas></div>
+    <a class="line-back reveal" style="--d:.18s" href="/"><span data-t="lineBack"></span></a>
   </section>
 
   <section class="band" id="about">
@@ -702,6 +718,7 @@
   var TEXT = {
     ja: { eyebrow: 'INDIE APPS · iPhone', h1a: 'ここからは、', h1b: 'ニコが案内する。', lead: '毎日を、ちょっとやさしくする iPhone アプリ。ひとりで作っています。', scroll: 'スクロール', cta: 'App Store で見る', saw: '動画で見たのは {name} ↓', footer: 'iPhone 向けアプリ', support: '{name} のサポート',
       pick: 'ニコに選んでもらう', pickTitle: 'どれにするか、迷う？', pickNote: '3つ答えるだけ。ニコが、あなたに合うアプリを選ぶ。', stageTitle: 'タップで、踊る。', stageNote: 'ニコをタップ。速く叩くほど、速く踊る。',
+      lineTitle: '02 の駅に、到着。', lineNote: 'ここは、星をめぐる路線の 2 つめの駅です。', lineBack: '← 路線図へ (tetra2585.com)',
       bizTitle: '法人向けサービス', bizBar: '法人向け', bizLine: '募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。', bizGo: 'サービス内容・料金のご案内', bizSoon: '準備中', arTitle: 'ニコを、部屋に立たせる。', arNote: 'カメラ越しに、実物大のニコが床に立つ。身長は160cm。', arStand: '立たせる', arDance: '踊らせる', arSize: 'タップすると AR が開く。読み込みは 33〜37MB。Wi-Fi がおすすめ。', arOff: 'AR は、iPhone か iPad の Safari で開くと使える。',
       recBtn: 'ニコと踊る動画を撮る', scoreBtn: 'スコアをカードにする',
       score: { title: 'いいステップ。', card: 'ニコを踊らせた', best: '最高 {n} タップ/秒', ranks: ['ウォームアップ', 'ノってきた', 'フロアの主役', '伝説のチャールストン'], note: 'もっと叩くと、称号が上がる。', top: 'いちばん上の称号。…やるね。', share: 'スコアをシェア', shareText: 'テトラニコを {n} ステップ踊らせた' },
@@ -742,6 +759,7 @@
       } },
     en: { eyebrow: 'INDIE APPS · iPhone', h1a: 'From here,', h1b: 'Niko is your guide.', lead: 'Small iPhone apps for kinder days, made by one indie developer.', scroll: 'Scroll', cta: 'View on the App Store', saw: 'The app from the video: {name} ↓', footer: 'Apps for iPhone', support: '{name} support',
       pick: 'Let Niko pick for you', pickTitle: "Can't decide?", pickNote: 'Three questions. Niko picks the app that fits you.', stageTitle: 'Tap to dance.', stageNote: 'Tap Niko. The faster you tap, the faster she dances.',
+      lineTitle: 'Arriving at Station 02.', lineNote: 'This is the second stop on the line around the stars.', lineBack: '← Back to the line map (tetra2585.com)',
       bizTitle: 'For business', bizBar: 'Business', bizLine: 'Custom recruiting pages and web content that lets applicants try the job, made for each company and role.', bizGo: 'Services and pricing (in Japanese)', bizSoon: 'Coming soon', arTitle: 'Put Niko in your room.', arNote: 'Through your camera, a life-size Niko stands on your floor. She is 160 cm tall.', arStand: 'Stand', arDance: 'Dance', arSize: 'Tap to open AR. Loads 33–37 MB. Wi-Fi recommended.', arOff: 'AR works in Safari on iPhone or iPad.',
       recBtn: 'Record a dance with Niko', scoreBtn: 'Make a score card',
       score: { title: 'Nice steps.', card: 'I made Niko dance', best: 'Best: {n} taps/sec', ranks: ['Warming up', 'In the groove', 'Star of the floor', 'Charleston legend'], note: 'Tap more to rank up.', top: 'Top rank. …Not bad.', share: 'Share score', shareText: 'I made Tetra Niko dance {n} steps' },
@@ -1962,6 +1980,15 @@
     .then(nikoStart);
   if (!reduceMotion) requestAnimationFrame(tilt); else { document.getElementById('bar').classList.add('scrolled'); document.getElementById('dock').classList.add('docked'); }
 })();
+</script>
+<script type="module">
+/* 02 の駅の立体の窓。立体が使えない端末、動きを減らす設定、読み込みの失敗のときは、窓を出さない */
+var box = document.getElementById('line3d'), ok = false;
+try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+if (box && ok && !/[?&]flat=1/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.__tl3d = { mode: 'hero', stop: 1 }; box.classList.add('on');
+  import('/js/line3d.js').catch(function (e) { console.warn('3D を開けませんでした', e); box.classList.remove('on'); });
+}
 </script>
 </body>
 </html>
