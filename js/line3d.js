@@ -13,8 +13,10 @@ const STOPS = [
   { no: '+', name: 'この先、建設中', desc: '新しい駅を、つくっています。', go: '', href: '', color: '#A9BAD8', u: .885 }
 ];
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $ = (id) => document.getElementById('x-' + id), PI = Math.PI;
+const $ = (id) => document.getElementById('x-' + id) || document.createElement('div'), PI = Math.PI;   // 無い部品は、空の箱で受ける
 const canvas = $('gl');
+// 使い方: 何も指定しなければトップ (画面いっぱい、スクロールで進む)。window.__tl3d = { mode: 'hero' } なら、枠の中で 01 の駅に着く場面だけを見せる
+const HERO = (window.__tl3d || {}).mode === 'hero', VW = () => (HERO ? canvas.clientWidth : innerWidth) || 1, VH = () => (HERO ? canvas.clientHeight : innerHeight) || 1;
 
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
@@ -433,10 +435,11 @@ function scrollTarget() {
 }
 let idleT;
 addEventListener('scroll', () => {
+  if (HERO) return;
   target = scrollTarget(); clearTimeout(idleT); if (scrollY > 8) $('title').classList.add('off');
   idleT = setTimeout(() => { let best = 0; STOPS.forEach((s, i) => { if (Math.abs(s.d - target) < Math.abs(STOPS[best].d - target)) best = i; }); target = STOPS[best].d; }, 260);
 }, { passive: true });
-addEventListener('keydown', (e) => { const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; let cur = 0; STOPS.forEach((s, i) => { if (Math.abs(s.d - target) < Math.abs(STOPS[cur].d - target)) cur = i; }); const n = Math.max(0, Math.min(STOPS.length - 1, cur + d)); dotBtns[n].click(); e.preventDefault(); });
+addEventListener('keydown', (e) => { const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0; if (!d || HERO) return; let cur = 0; STOPS.forEach((s, i) => { if (Math.abs(s.d - target) < Math.abs(STOPS[cur].d - target)) cur = i; }); const n = Math.max(0, Math.min(STOPS.length - 1, cur + d)); dotBtns[n].click(); e.preventDefault(); });
 addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
 function onTilt(e) { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 26)); ty = Math.max(-1, Math.min(1, (e.beta - 50) / 26)); }
 if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -449,7 +452,7 @@ let downXY = null;
 canvas.addEventListener('pointerdown', (e) => { downXY = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', (e) => {
   if (!downXY || Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 10) return;
-  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const rc = canvas.getBoundingClientRect(); ndc.set((e.clientX - rc.left) / rc.width * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1); ray.setFromCamera(ndc, camera);
   if (ray.intersectObject(train, true).length) { for (let i = 0; i < 10; i++) setTimeout(() => puff(1.5), i * 45); whistle(); say('ポーーッ'); return; }
   placeStar(ray.ray.origin.clone().addScaledVector(ray.ray.direction, 26 + Math.random() * 10));
 });
@@ -459,7 +462,7 @@ const composer = new EffectComposer(renderer), bloom = new UnrealBloomPass(new T
 composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(new OutputPass());
 let useBloom = true, portrait = false, baseFov = 52;
 function resize() {
-  const w = innerWidth, h = innerHeight; portrait = w / h < .9;
+  const w = VW(), h = VH(); portrait = w / h < .9;
   renderer.setPixelRatio(DPR); renderer.setSize(w, h, false); composer.setPixelRatio(DPR); composer.setSize(w, h);
   camera.aspect = w / h; baseFov = portrait ? 74 : 52; camera.fov = baseFov; camera.updateProjectionMatrix(); starMat.uniforms.uPx.value = DPR * (portrait ? .8 : 1);
 }
@@ -478,10 +481,10 @@ function place(dt) {
   });
 }
 function cam(dt, first) {
-  const T = frame(dist, P, S), k = look;                                       // カメラは進行方向の左。右にホームが見える
+  const T = frame(HERO ? STOPS[0].d : dist, P, S), k = HERO ? 1 : look;                                       // カメラは進行方向の左。右にホームが見える
   const back = portrait ? 16 : 11, side = portrait ? 5.2 : 8.5, high = portrait ? 5.4 : 3.5, ahead = portrait ? 1.5 : 4;
-  camP.copy(P).addScaledVector(T, -back * (1 - k) - 2 * k).addScaledVector(S, -(side + (portrait ? 17 : 10) * k)).addScaledVector(UP, high + .4 * k);
-  camL.copy(P).addScaledVector(T, ahead * (1 - k) - 2.2 * k).addScaledVector(UP, 1.7 + 1.4 * k - (portrait ? 3.4 + 2.6 * k : 2.6 * k)).addScaledVector(S, 1.5 * k);
+  camP.copy(P).addScaledVector(T, -back * (1 - k) - (HERO ? 4.5 : 2) * k).addScaledVector(S, -(side + (portrait ? 17 : HERO ? 3.5 : 10) * k)).addScaledVector(UP, high + .4 * k);
+  camL.copy(P).addScaledVector(T, ahead * (1 - k) - (HERO ? 4.2 : 2.2) * k).addScaledVector(UP, 1.7 + 1.4 * k - (portrait ? 3.4 + 2.6 * k : 2.6 * k)).addScaledVector(S, 1.5 * k);
   if (intro > 0) {                                                             // はじまり: 前照灯を正面から見て、後ろへ回り込む
     const e = intro * intro * (3 - 2 * intro);
     iP.copy(P).addScaledVector(T, 13).addScaledVector(S, -2.6).addScaledVector(UP, 1.3); iL.copy(P).addScaledVector(T, 2).addScaledVector(UP, 2.0 - (portrait ? 1.5 : 0));
@@ -494,8 +497,10 @@ function cam(dt, first) {
   const f = baseFov + Math.min(9, Math.abs(vel) * .32); if (Math.abs(f - camera.fov) > .05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
 }
 let last = performance.now(), time = 0, fpsN = 0, fpsT = 0, lowHits = 0;
+let vis = true;                                                                // 枠が画面の外にあるあいだは、描かない
+if (HERO) { new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(canvas); new ResizeObserver(() => resize()).observe(canvas); }
 function tick(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now; advance(dt); draw(dt);
+  const dt = Math.min(.05, (now - last) / 1000); last = now; if (vis) { advance(dt); draw(dt); }
   requestAnimationFrame(tick);
 }
 let left = 0, leaving = 0;
@@ -548,6 +553,7 @@ function draw(dt) {
 const AT = new URLSearchParams(location.search).get('at');
 if (AT != null && STOPS[+AT]) { dist = target = STOPS[+AT].d; look = 1; intro = 0; $('title').classList.add('off'); }
 if (new URLSearchParams(location.search).get('intro') === '0' || REDUCED) intro = 0;
+if (HERO) { intro = 0; left = 1; target = STOPS[0].d; dist = AT != null ? target : target - 42; say('まもなく、' + STOPS[0].no + ' ' + STOPS[0].name); }
 place(0); cam(0, true); curL.copy(camL);
 requestAnimationFrame((t) => { last = t; tick(t); });
 window.__lab = { get dist() { return dist; }, get arrived() { return arrivedAt; }, get calls() { return renderer.info.render.calls; }, STOPS,
