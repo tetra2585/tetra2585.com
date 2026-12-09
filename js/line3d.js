@@ -15,7 +15,7 @@ const STOPS = [
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById('x-' + id) || document.createElement('div'), PI = Math.PI;   // 無い部品は、空の箱で受ける
 const canvas = $('gl');
-// 使い方: 何も指定しなければトップ (画面いっぱい、スクロールで進む)。window.__tl3d = { mode: 'hero' } なら、枠の中で 01 の駅に着く場面だけを見せる
+// 使い方: 何も指定しなければトップ (画面いっぱい、スクロールで進む)。window.__tl3d = { mode: 'hero', stop: 0 } なら、枠の中で、その番号の駅に着く場面だけを見せる (stop: 0 が 01 の駅)
 const HERO = (window.__tl3d || {}).mode === 'hero', VW = () => (HERO ? canvas.clientWidth : innerWidth) || 1, VH = () => (HERO ? canvas.clientHeight : innerHeight) || 1;
 
 let renderer;
@@ -426,6 +426,7 @@ function showCard(i) {
 const dotBtns = STOPS.map((st, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', st.color); b.setAttribute('aria-label', (st.href ? st.no + ' ' : '') + st.name + ' へ'); b.innerHTML = '<i></i>'; b.addEventListener('click', () => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * i / (STOPS.length - 1), behavior: REDUCED ? 'auto' : 'smooth' })); $('dots').appendChild(b); return b; });
 
 /* ---------- 進み方 ---------- */
+const HS = STOPS[Math.max(0, Math.min(1, +(window.__tl3d || {}).stop || 0))];     // 枠の中で見せる駅
 let dist = 5, vel = 0, target = STOPS[0].d, arrivedAt = -1, wasArrived = false, look = 0, phi = 0, lastQ = 0, intro = 1;
 let px = 0, py = 0, tx = 0, ty = 0;
 function scrollTarget() {
@@ -481,7 +482,7 @@ function place(dt) {
   });
 }
 function cam(dt, first) {
-  const T = frame(HERO ? STOPS[0].d : dist, P, S), k = HERO ? 1 : look;                                       // カメラは進行方向の左。右にホームが見える
+  const T = frame(HERO ? HS.d : dist, P, S), k = HERO ? 1 : look;                                       // カメラは進行方向の左。右にホームが見える
   const back = portrait ? 16 : 11, side = portrait ? 5.2 : 8.5, high = portrait ? 5.4 : 3.5, ahead = portrait ? 1.5 : 4;
   camP.copy(P).addScaledVector(T, -back * (1 - k) - (HERO ? 4.5 : 2) * k).addScaledVector(S, -(side + (portrait ? 17 : HERO ? 3.5 : 10) * k)).addScaledVector(UP, high + .4 * k);
   camL.copy(P).addScaledVector(T, ahead * (1 - k) - (HERO ? 4.2 : 2.2) * k).addScaledVector(UP, 1.7 + 1.4 * k - (portrait ? 3.4 + 2.6 * k : 2.6 * k)).addScaledVector(S, 1.5 * k);
@@ -553,7 +554,7 @@ function draw(dt) {
 const AT = new URLSearchParams(location.search).get('at');
 if (AT != null && STOPS[+AT]) { dist = target = STOPS[+AT].d; look = 1; intro = 0; $('title').classList.add('off'); }
 if (new URLSearchParams(location.search).get('intro') === '0' || REDUCED) intro = 0;
-if (HERO) { intro = 0; left = 1; target = STOPS[0].d; dist = AT != null ? target : target - 42; say('まもなく、' + STOPS[0].no + ' ' + STOPS[0].name); }
+if (HERO) { intro = 0; left = 1; target = HS.d; dist = AT != null ? target : target - 42; say('まもなく、' + HS.no + ' ' + HS.name); }
 place(0); cam(0, true); curL.copy(camL);
 requestAnimationFrame((t) => { last = t; tick(t); });
 window.__lab = { get dist() { return dist; }, get arrived() { return arrivedAt; }, get calls() { return renderer.info.render.calls; }, STOPS,
