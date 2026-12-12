@@ -11,7 +11,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const STOPS = [
   { no: '01', name: '採用コンテンツ制作', desc: '募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。', go: 'サービス内容・料金のご案内', href: '/recruitment/', color: '#FFD98A', u: .30 },
   { no: '02', name: 'iPhone アプリ', desc: '毎日を、ちょっとやさしくする iPhone アプリの一覧です。', go: 'アプリ一覧を見る', href: '/apps/', color: '#4FB3FF', u: .62 },
-  { no: '03', name: 'テトラニコ', desc: 'tetra2585 の公式ナビゲーター。踊る、部屋に立つ、いっしょに写真を撮る。', go: 'テトラニコに会う', href: '/niko/', color: '#C9A6FF', u: .94 },
+  { no: '03', name: 'テトラニコ', desc: 'tetra2585 の公式ナビゲーター。自己紹介、ダンス、AR。', go: 'テトラニコに会う', href: '/niko/', color: '#C9A6FF', u: .94 },
   { no: '+', name: 'この先、建設中', desc: '新しい駅を、つくっています。', go: '', href: '', color: '#A9BAD8', u: 1.26 }
 ];
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -417,6 +417,31 @@ const WORLDS = [
     const aura = glow(0xa040ff, 50, .2); aura.position.set(-15, 7, 11.5); g.add(aura);
   }
 ];
+// 駅のうしろに浮かぶ、その星の本体 (駅は、星のふちに建っている)。色と飾りは星ごと
+const STAR = [
+  { c: 0x1d3c8f, e: 0x0b1c50, rim: 0x6fa0ff, deco: 'grid' },     // 01 工房: 設計図の線が走る
+  { c: 0x1f9a5c, e: 0x0a3f2a, rim: 0x8fe6ff, deco: 'dots' },     // 02 おもちゃ箱: 色とりどりの粒
+  { c: 0x6a2bb0, e: 0x2a0a56, rim: 0xff7ad0, deco: 'ring' }      // 03 ステージ: 光の輪
+];
+function starBody(g, o) {
+  const R = 40, grp = new THREE.Group(); grp.position.set(-64, -36, 2);
+  const body = new THREE.Mesh(new THREE.IcosahedronGeometry(R, 4), new THREE.MeshStandardMaterial({ color: o.c, emissive: o.e, emissiveIntensity: .3, roughness: .85, metalness: .05, flatShading: true }));
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(R * 1.045, 48, 32), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide, uniforms: { uC: { value: new THREE.Color(o.rim) } },
+    vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: 'uniform vec3 uC; varying vec3 vN; void main(){ float f = pow(1. - abs(vN.z), 2.4); gl_FragColor = vec4(uC * f * .55, 1.); }' }));
+  grp.add(body, rim);
+  if (o.deco === 'grid') {
+    const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.SphereGeometry(R * 1.004, 24, 16)), new THREE.LineBasicMaterial({ color: 0xbfd6ff, transparent: true, opacity: .2 })); grp.add(wire);
+    anim.push((dt) => { wire.rotation.y += dt * .02; });
+  } else if (o.deco === 'dots') {
+    const cols = [0xff5a4e, 0xffd94a, 0x4f8bff, 0xff5fa2, 0xb79bff, 0xffffff], dots = new THREE.Group();
+    for (let n = 0; n < 70; n++) { const a = Math.random() * PI * 2, b = Math.acos(1 - Math.random() * .9), m = new THREE.Mesh(n % 3 ? new THREE.SphereGeometry(.5 + Math.random() * .7, 8, 6) : new THREE.ConeGeometry(.7, 1.8, 5), new THREE.MeshStandardMaterial({ color: cols[n % 6], emissive: cols[n % 6], emissiveIntensity: .45, flatShading: true })); m.position.setFromSphericalCoords(R + .5, b, a); m.lookAt(0, 0, 0); m.rotateX(-PI / 2); dots.add(m); }
+    grp.add(dots); anim.push((dt) => { dots.rotation.y += dt * .015; });
+  } else {
+    [[1.28, 1.42, 0xff7ad0, .22], [1.5, 1.54, 0xfff1b8, .3]].forEach((r) => { const m = new THREE.Mesh(new THREE.RingGeometry(R * r[0], R * r[1], 96), new THREE.MeshBasicMaterial({ color: r[2], transparent: true, opacity: r[3], side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })); m.rotation.set(1.25, .25, 0); grp.add(m); anim.push((dt) => { m.rotation.z += dt * .05; }); });
+  }
+  g.add(grp);
+}
 STOPS.forEach((st, i) => {
   st.d = st.u * L0;
   const g = new THREE.Group(), p = new THREE.Vector3(), q = new THREE.Vector3(), col = new THREE.Color(st.color);
@@ -459,7 +484,7 @@ STOPS.forEach((st, i) => {
     [-6.5, -2.2, 2.2, 6.5].forEach((z, n) => { const l = glow(col, 1.25, .85); l.position.set(-2.6, 3.8, z); g.add(l); const spill = new THREE.Mesh(plane(3, 3), new THREE.MeshBasicMaterial({ map: glowTex, color: col, transparent: true, opacity: .2, depthWrite: false, blending: THREE.AdditiveBlending })); spill.rotation.x = -PI / 2; spill.position.set(-2.7, .83, z); g.add(spill); });
     [-4.4, 4.4].forEach((z) => { const pl = new THREE.PointLight(col, 46, 26, 2); pl.position.set(-1.6, 3.7, z); g.add(pl); });
     const wl = glow(0xffe2a0, 2.2, .5); wl.position.set(-3.0, 2.3, -9.6); g.add(wl);
-    if (WORLDS[i]) { const wk = new Kit(), wg = new THREE.Group(); WORLDS[i](wk, wg); wg.add(wk.build(eMat)); wg.scale.setScalar(1.3); wg.position.set(3.3, .5, -3.45); g.add(wg); }
+    if (WORLDS[i]) { const wk = new Kit(), wg = new THREE.Group(); WORLDS[i](wk, wg); wg.add(wk.build(eMat)); wg.scale.setScalar(1.45); wg.position.set(4.95, .5, -5.2); g.add(wg); starBody(g, STAR[i]); }
   } else {
     // 建設中: 柵・点滅する灯・まだつながっていない線路
     k.add(box(3.6, .5, .2), BODY, [0, 1.25, 14], Z0, ONE, true);
