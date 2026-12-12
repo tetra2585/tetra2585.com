@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TETRA 採用コンテンツ制作 | 法人向けサービス</title>
 <meta name="description" content="募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。">
-<meta name="theme-color" content="#070C1C">
+<meta name="theme-color" content="#0D1A54">
 <link rel="canonical" href="https://tetra2585.com/recruitment">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TETRA 採用コンテンツ制作">
@@ -13,136 +13,159 @@
 <meta property="og:url" content="https://tetra2585.com/recruitment">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  /* トップ (../index.html) の「01 の駅」に降りた続き。金色は 01 の駅の色。
-     動きは冒頭と体験だけ。料金から下 (取引条件) は、飾らずに読みやすさを優先する */
+  /* 01 工房の星 (法人向けサービスの駅)。tetra2585.com の路線の 1 つめの駅。
+     冒頭は宇宙から見た駅 (立体。/js/line3d.js)。そこから下は、この星の設計図 (青い紙に白い線、要所だけ真鍮色)。
+     料金から下 (取引条件) は、白い仕様書の紙に載せ、飾らずに読みやすさを優先する。
+     色は 4 つの変数 (--fg 文字 / --mut 補足 / --rule 線 / --fill 面) で決まり、青い紙と白い紙で入れ替わる */
   :root {
-    --bg: #070C1C; --bg-deep: #04070F; --text: #F2F8FF; --sub: #A9BAD8; --faint: rgba(242, 248, 255, .55);
-    --glass: rgba(140, 190, 255, .07); --glass-strong: rgba(140, 190, 255, .12); --line: rgba(160, 205, 255, .18);
-    --niko: #4FB3FF; --lav: #BFE6FF; --gold: #FFD98A; --ink: #1B1405;
-    --font: "Zen Maru Gothic", -apple-system, "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
-    --font-en: "Outfit", -apple-system, "Segoe UI", sans-serif;
+    --space: #0D1A54; --blue: #1D3C8F; --blue-d: #142C6E; --brass: #F4B740; --paper: #F7F4EA; --ink: #14203F;
+    --fg: #fff; --mut: rgba(255, 255, 255, .82); --rule: rgba(255, 255, 255, .5); --fill: rgba(13, 26, 84, .45);
+    --font: "Zen Kaku Gothic New", -apple-system, "Hiragino Sans", sans-serif;
+    --disp: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
   }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #070C1C; } }
-  :root[data-theme="dark"] { --bg: #070C1C; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: radial-gradient(120% 60% at 50% -10%, #0F2350 0%, var(--bg) 55%, var(--bg-deep) 100%) fixed, var(--bg); color: var(--text); font-family: var(--font); line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-wrap: anywhere; }
+  body { margin: 0; color: var(--fg); font-family: var(--font); font-weight: 500; line-height: 1.85; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background-color: var(--blue); background-image: linear-gradient(rgba(255, 255, 255, .22) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .22) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .09) 1px, transparent 1px); background-size: 110px 110px, 110px 110px, 22px 22px, 22px 22px; background-position: 18px 0; }
   a { color: inherit; }
-  .tri { display: inline-block; width: 12px; height: 11px; background: var(--niko); clip-path: polygon(50% 0, 100% 100%, 0 100%); flex: none; }
+  p { margin: 0 0 12px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 18px; }
 
-  .bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: max(12px, env(safe-area-inset-top)) 16px 12px; background: rgba(7, 12, 28, .72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
-  .brand { font-family: var(--font-en); font-weight: 800; letter-spacing: .04em; font-size: 15px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
-  .back { font-size: 13px; font-weight: 700; color: var(--sub); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); white-space: nowrap; }
-  a:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; }
-
-  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  .hero { position: relative; padding: 24px 0 44px; }
-  .hero::before { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 2px; border-radius: 50%; pointer-events: none;
-    box-shadow: 4vw 8px 0 rgba(255,255,255,.7), 22vw 250px 0 rgba(255,255,255,.5), 38vw 2px 0 rgba(191,230,255,.8), 57vw 12px 0 rgba(255,255,255,.55), 71vw 300px 0 rgba(255,217,138,.7), 86vw 6px 0 rgba(255,255,255,.7), 93vw 210px 0 rgba(191,230,255,.6), 12vw 420px 0 rgba(255,255,255,.45), 64vw 440px 0 rgba(255,255,255,.5), 80vw 520px 0 rgba(255,217,138,.5), 30vw 560px 0 rgba(191,230,255,.5); }
-  .arrive { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 9px 14px; border-radius: 12px; background: rgba(4, 7, 15, .6); border: 1px solid var(--line); font-size: 13px; color: var(--sub); white-space: nowrap; overflow: hidden; }
-  .arrive i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: blink 2.2s ease-in-out infinite; }
-  .arrive b { flex: none; font-family: var(--font-en); font-weight: 800; font-size: 12px; letter-spacing: .2em; color: var(--niko); }
-  .arrive span { overflow: hidden; text-overflow: ellipsis; }
-  @keyframes blink { 50% { opacity: .35; } }
-  /* 駅名標 */
-  .sign { position: relative; padding: 20px 20px 0; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(20, 30, 62, .92), rgba(8, 13, 30, .94)); border: 1.5px solid rgba(255, 217, 138, .55); box-shadow: 0 18px 60px rgba(255, 200, 100, .13), inset 0 1px 0 rgba(255, 255, 255, .06); }
-  .sign-no { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 0; font-family: var(--font-en); font-weight: 800; color: var(--gold); }
-  .sign-no b { font-size: 46px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--gold); }
-  .sign-no span { font-size: 12px; letter-spacing: .28em; }
-  .sign-adj { display: flex; justify-content: space-between; gap: 10px; margin: 0 -20px; padding: 9px 16px; border-top: 4px solid var(--gold); background: rgba(4, 7, 15, .5); font-size: 12.5px; font-weight: 700; color: var(--sub); }
-  .sign-adj a { text-decoration: none; padding: 4px 2px; }
-  /* ホームに着く列車 */
-  .platform { margin: 14px 0 4px; }
-  /* 立体の駅。使える端末だけ出す (使えないときは、下の線画の列車) */
-  .p3d { display: none; width: 100%; height: clamp(210px, 56vw, 400px); border-radius: 18px; border: 1px solid var(--line); background: #050914; touch-action: pan-y; }
-  .platform.on3d { margin-bottom: 20px; }
+  /* 宇宙から、設計図の上へ */
+  .top { position: relative; background: linear-gradient(180deg, var(--space) 0, var(--space) min(50vw, 360px), rgba(29, 60, 143, 0) min(96vw, 680px)); }
+  .bar { position: absolute; left: 0; right: 0; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: max(12px, env(safe-area-inset-top)) 16px 12px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-family: var(--disp); font-weight: 800; font-size: 17px; letter-spacing: .06em; text-decoration: none; }
+  .tri { display: inline-block; width: 12px; height: 11px; background: var(--brass); clip-path: polygon(50% 0, 100% 100%, 0 100%); flex: none; }
+  .back { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border: 1.5px solid #fff; background: rgba(13, 26, 84, .6); font-weight: 700; font-size: 13px; text-decoration: none; }
+  .p3d { display: none; width: 100%; height: clamp(300px, 86vw, 560px); background: var(--space); touch-action: pan-y; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
   .platform.on3d .p3d { display: block; }
   .platform.on3d svg { display: none; }
-  .platform svg { display: block; width: 100%; height: clamp(86px, 24vw, 124px); }
+  .platform svg { display: block; width: 100%; height: clamp(86px, 24vw, 124px); margin: 76px 0 30px; }
   .train { animation: arrive 2.6s cubic-bezier(.16, .8, .3, 1) both; }
   @keyframes arrive { from { transform: translateX(-780px); } to { transform: none; } }
   .puff { opacity: 0; transform-box: fill-box; transform-origin: center; animation: puff 3.4s 2.6s ease-out infinite; }
   .puff + .puff { animation-delay: 3.7s; } .puff + .puff + .puff { animation-delay: 4.8s; }
   @keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 15% { opacity: .55; } 100% { opacity: 0; transform: translate(-46px, -30px) scale(1.9); } }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font-weight: 700; font-size: 12.5px; letter-spacing: .08em; color: var(--lav); }
-  h1 { margin: 6px 0 18px; font-weight: 900; font-size: clamp(30px, 8.4vw, 52px); line-height: 1.25; letter-spacing: .01em; text-wrap: balance; }
-  h1 span { display: block; font-family: var(--font-en); font-weight: 800; font-size: .48em; letter-spacing: .3em; color: var(--gold); margin-bottom: 6px; }
-  .lead { margin: 0; font-size: clamp(16px, 4.3vw, 19px); color: var(--text); max-width: 32em; }
-  .cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; min-height: 58px; padding: 0 30px; border-radius: 18px; text-decoration: none; font-weight: 900; font-size: 17px; color: var(--ink); background: linear-gradient(135deg, var(--gold), #FFEBC0); box-shadow: 0 14px 36px rgba(255, 200, 100, .26), inset 0 1px 0 rgba(255, 255, 255, .7); transition: transform .2s; }
-  .cta:hover { transform: translateY(-2px); }
-  .cta:active { transform: scale(.98); }
-  .cta svg { width: 20px; height: 20px; flex: none; }
-  .fine { margin: 12px 0 0; font-size: 13.5px; color: var(--sub); }
+  .arrive { position: absolute; left: 16px; top: calc(max(12px, env(safe-area-inset-top)) + 52px); z-index: 2; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); margin: 0; padding: 4px 12px; background: rgba(13, 26, 84, .7); border: 1px solid var(--rule); font-size: 12.5px; white-space: nowrap; }
+  .arrive i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); animation: blink 2.2s ease-in-out infinite; }
+  .arrive span { overflow: hidden; text-overflow: ellipsis; }
+  @keyframes blink { 50% { opacity: .35; } }
 
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  .kicker { margin: 0; font-family: var(--font-en); font-weight: 800; font-size: 12px; letter-spacing: .22em; color: var(--gold); }
-  h2 { margin: 6px 0 16px; font-weight: 900; font-size: clamp(23px, 6vw, 32px); line-height: 1.35; }
-  p { margin: 0 0 12px; }
-  .sub { color: var(--sub); }
+  /* 図面の表題のような駅名標 */
+  .hero { position: relative; z-index: 2; margin-top: clamp(-150px, -24vw, -84px); padding-bottom: 46px; }
+  .plate { position: relative; display: grid; grid-template-columns: auto 1fr; margin: 0 0 26px; border: 1.5px solid #fff; background: var(--blue-d); }
+  .plate::before, .plate::after { content: ""; position: absolute; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 1.5px solid #fff; background: var(--blue); }
+  .plate::before { left: -9px; } .plate::after { right: -9px; }
+  .plate b { padding: 6px 20px 8px 24px; border-right: 1.5px dashed #fff; font-family: var(--disp); font-weight: 800; font-size: 44px; line-height: 1.2; color: var(--brass); }
+  .plate span { align-self: center; padding: 8px 22px 8px 18px; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+  .plate strong { display: block; font-family: var(--disp); font-weight: 800; font-size: 24px; letter-spacing: .12em; }
+  h1 { margin: 0; font-family: var(--disp); font-weight: 800; font-size: clamp(34px, 9.6vw, 62px); line-height: 1.3; letter-spacing: .02em; text-wrap: balance; }
+  h1 span { display: block; font-size: .4em; letter-spacing: .34em; color: var(--brass); }
+  .catch { margin: 10px 0 0; font-family: var(--disp); font-weight: 600; font-size: clamp(19px, 5.2vw, 26px); line-height: 1.6; text-wrap: balance; }
+  .lead { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); font-size: clamp(15.5px, 4.2vw, 18px); max-width: 32em; }
+  /* 採用ページを組み立てる図面 (開いたときに 1 回だけ、線が引かれる) */
+  .draw { display: block; width: calc(100% + 36px); max-width: 520px; margin: 22px -18px 0; height: auto; }
+  @media (min-width: 560px) { .draw { margin-left: auto; margin-right: auto; } }
+  .draw text { font-family: var(--font); font-weight: 700; font-size: 12px; fill: #fff; }
+  .draw .dim { stroke: var(--brass); stroke-width: 1.2; fill: none; }
+  .draw .dimt { fill: var(--brass); }
+  .draw .ln { stroke: #fff; stroke-width: 1.6; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .draw .hair { stroke: rgba(255, 255, 255, .55); stroke-width: 1; fill: none; stroke-dasharray: 4 4; }
+  .draw .ln:not([stroke-dasharray]) { stroke-dasharray: 900; stroke-dashoffset: 900; animation: ink 2.2s .5s cubic-bezier(.4, 0, .2, 1) forwards; }
+  .draw .dim, .draw text { opacity: 0; animation: show .6s 2.2s forwards; }
+  @keyframes ink { to { stroke-dashoffset: 0; } }
+  @keyframes show { to { opacity: 1; } }
+  .cta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; min-height: 62px; padding: 0 26px; border: 2px solid var(--ink); background: var(--brass); color: var(--ink); text-decoration: none; font-weight: 900; font-size: 17px; box-shadow: 5px 5px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+  .cta:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+  .cta svg { width: 20px; height: 20px; flex: none; }
+  .fine { margin: 14px 0 0; font-size: 13.5px; color: var(--mut); }
+
+  section { padding: 46px 0; border-top: 1px dashed var(--rule); }
+  .kicker { display: none; }
+  h2 { position: relative; margin: 0 0 20px; padding-bottom: 12px; font-family: var(--disp); font-weight: 800; font-size: clamp(25px, 6.6vw, 34px); line-height: 1.4; letter-spacing: .03em; text-wrap: balance; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 86px; height: 9px; border: solid var(--brass); border-width: 0 1.5px; background: linear-gradient(var(--brass), var(--brass)) 0 50% / 100% 1.5px no-repeat; }
+  .sub { color: var(--mut); }
 
   .cards { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-  .card { padding: 20px 20px 18px; border-radius: 20px; background: var(--glass); border: 1px solid var(--line); }
+  .card { padding: 20px 20px 18px; background: var(--fill); border: 1.5px solid var(--rule); }
   .card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 900; display: flex; align-items: baseline; gap: 12px; }
-  .card h3 b { font-family: var(--font-en); font-weight: 800; font-size: 14px; letter-spacing: .1em; color: var(--gold); }
-  .card .jump { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 14.5px; color: var(--gold); text-underline-offset: 4px; }
-  .card p { margin: 0; color: var(--sub); font-size: 15.5px; }
+  .card h3 b { font-family: var(--disp); font-weight: 800; font-size: 20px; color: var(--brass); }
+  .card .jump { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 14.5px; color: var(--brass); text-underline-offset: 4px; }
+  .card p { margin: 0; color: var(--mut); font-size: 15.5px; }
   .card p + p { margin-top: 10px; }
+  .tag { padding: 2px 10px; background: var(--brass); color: var(--ink); font-weight: 900; font-size: 12px; }
 
   /* 仕事体験の制作例 (その場で触れる) */
-  .demo { padding: 16px; border-radius: 20px; background: rgba(4, 7, 15, .55); border: 1px dashed rgba(255, 217, 138, .45); }
-  .demo-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; color: var(--sub); }
-  .tag { padding: 2px 10px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 900; font-size: 12px; }
-  .demo-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 4px; font-family: var(--font-en); font-weight: 800; font-size: 12.5px; letter-spacing: .12em; color: var(--sub); }
+  .demo { padding: 16px; background: #0B1746; border: 1.5px dashed var(--brass); }
+  .demo-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; color: var(--mut); }
+  .demo-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 4px; font-weight: 700; font-size: 13px; color: var(--mut); }
   .dots { display: flex; gap: 6px; }
-  .dots i { width: 24px; height: 5px; border-radius: 3px; background: var(--line); }
-  .dots i.on { background: var(--gold); }
-  .q { margin: 0 0 8px; font-weight: 700; font-size: 15.5px; color: var(--text); }
+  .dots i { width: 24px; height: 5px; background: var(--rule); }
+  .dots i.on { background: var(--brass); }
+  .q { margin: 0 0 8px; font-weight: 700; font-size: 15.5px; }
   .demo svg { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .zone { fill: transparent; stroke: transparent; cursor: pointer; outline: none; }
   .zone:focus-visible { fill: rgba(191, 230, 255, .12); stroke: rgba(191, 230, 255, .7); stroke-width: 2; stroke-dasharray: 4 4; }
   @media (hover: hover) { .zone:hover { fill: rgba(191, 230, 255, .1); } }
   .mark { fill: none; stroke-width: 4; pointer-events: none; }
-  .mark.ok { stroke: var(--gold); filter: drop-shadow(0 0 6px rgba(255, 217, 138, .9)); animation: pop .35s ease-out; transform-box: fill-box; transform-origin: center; }
+  .mark.ok { stroke: var(--brass); filter: drop-shadow(0 0 6px rgba(244, 183, 64, .9)); animation: pop .35s ease-out; transform-box: fill-box; transform-origin: center; }
   .mark.ng { stroke: #FF9A9A; stroke-dasharray: 5 5; }
   @keyframes pop { from { transform: scale(1.7); opacity: 0; } }
   .say { min-height: 1.8em; margin: 10px 0 0; font-weight: 700; font-size: 15.5px; }
-  .say small { display: block; font-weight: 500; font-size: 14px; color: var(--sub); }
+  .say small { display: block; font-weight: 500; font-size: 14px; color: var(--mut); }
   .demo-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-strong); color: var(--text); font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
-  .btn.main { background: var(--gold); color: var(--ink); border-color: transparent; }
+  .btn { min-height: 44px; padding: 0 18px; border: 1.5px solid #fff; background: none; color: #fff; font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+  .btn.main { background: var(--brass); color: var(--ink); border-color: var(--brass); }
   .btn[hidden] { display: none; }
-  .btn:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; }
 
-  /* 購入の流れ = 6 つの駅がならぶ路線図 */
+  /* 工房の作業台 = この星のサービスの一覧。増やすときは、下の <ol class="bench"> に 1 行足す */
+  .bench { margin: 0; padding: 0; list-style: none; border: 1.5px solid #fff; }
+  .bench li { display: grid; grid-template-columns: 64px 1fr; border-top: 1.5px solid var(--rule); background: var(--blue-d); }
+  .bench li:first-child { border-top: 0; }
+  .bench i { display: grid; place-items: center; border-right: 1.5px solid var(--rule); font-family: var(--disp); font-style: normal; font-weight: 800; font-size: 24px; color: var(--brass); }
+  .bench div, .bench a { display: block; padding: 14px 16px; text-decoration: none; }
+  .bench b { display: block; font-size: 17px; font-weight: 900; }
+  .bench span { display: block; font-size: 14px; color: var(--mut); }
+  .bench .now b::after { content: "このページ"; margin-left: 10px; padding: 1px 8px; background: var(--brass); color: var(--ink); font-size: 11.5px; vertical-align: 2px; }
+  .bench .soon { background: none; opacity: .7; }
+
+  /* ここから下は、白い仕様書の紙 */
+  #price, #flow, #delivery, #cancel, #contact, #law { --fg: var(--ink); --mut: #46506B; --rule: rgba(20, 32, 63, .28); --fill: rgba(29, 60, 143, .06); margin: 0 -18px; padding: 40px 22px; background: var(--paper); color: var(--ink); border-top: 1px solid var(--rule); }
+  #price { margin-top: 10px; border-top: 0; box-shadow: 0 -10px 0 var(--blue-d); }
+  #law { margin-bottom: 46px; box-shadow: 0 10px 0 var(--blue-d); }
+  @media (min-width: 800px) { #price, #flow, #delivery, #cancel, #contact, #law { padding-left: 44px; padding-right: 44px; } }
+  #price h2::after, #flow h2::after, #delivery h2::after, #cancel h2::after, #contact h2::after, #law h2::after { border-color: var(--blue); background-image: linear-gradient(var(--blue), var(--blue)); }
+  #price .card h3 b, #flow .card h3 b, #delivery .card h3 b { color: var(--blue); }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0; }
   .steps li { counter-increment: s; position: relative; padding: 0 0 22px 52px; }
-  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-en); font-weight: 800; font-size: 15px; color: var(--gold); background: var(--bg); border: 2.5px solid var(--gold); transition: background .3s, color .3s, box-shadow .3s; }
-  .steps li.on::before { background: var(--gold); color: var(--ink); box-shadow: 0 0 16px rgba(255, 217, 138, .6); }
-  .steps li::after { content: ""; position: absolute; left: 12px; top: 40px; bottom: 6px; width: 10px; background: linear-gradient(var(--line), var(--line)) 1px 0 / 2px 100% no-repeat, linear-gradient(var(--line), var(--line)) 7px 0 / 2px 100% no-repeat, repeating-linear-gradient(180deg, var(--line) 0 2px, transparent 2px 9px); }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--disp); font-weight: 800; font-size: 16px; color: var(--blue); background: var(--paper); border: 1.5px solid var(--blue); transition: background .3s, color .3s; }
+  .steps li.on::before { background: var(--blue); color: #fff; }
+  .steps li::after { content: ""; position: absolute; left: 16px; top: 40px; bottom: 6px; width: 0; border-left: 1.5px dashed var(--blue); }
   .steps li:last-child { padding-bottom: 0; }
   .steps li:last-child::after { display: none; }
   .steps h3 { margin: 0 0 2px; font-size: 17.5px; font-weight: 900; line-height: 34px; }
-  .steps p { margin: 0; color: var(--sub); font-size: 15.5px; }
-  .callout { margin: 0 0 22px; padding: 14px 18px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--line); font-weight: 700; }
-
+  .steps p { margin: 0; color: var(--mut); font-size: 15.5px; }
+  .callout { margin: 0 0 22px; padding: 14px 18px; background: var(--fill); border-left: 4px solid var(--blue); font-weight: 700; }
   .two { display: grid; gap: 14px; }
   @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
   .two .card h3 { font-size: 17px; }
-
-  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; }
-  dt, dd { margin: 0; padding: 13px 16px; border-top: 1px solid var(--line); font-size: 15.5px; }
-  dt { color: var(--sub); font-weight: 700; white-space: nowrap; background: var(--glass); }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; border: 1.5px solid var(--rule); }
+  dt, dd { margin: 0; padding: 13px 16px; border-top: 1px solid var(--rule); font-size: 15.5px; }
+  dt { color: var(--mut); font-weight: 700; white-space: nowrap; background: var(--fill); }
   dt:first-of-type, dd:first-of-type { border-top: 0; }
   @media (max-width: 479px) { dl { grid-template-columns: 1fr; } dt { padding-bottom: 2px; background: none; font-size: 13.5px; } dd { border-top: 0; padding-top: 0; } }
-  dd a { text-decoration: underline; text-decoration-color: var(--niko); text-underline-offset: 4px; }
-  .end { text-align: center; }
+  dd a { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 4px; }
+  .end { text-align: center; border-top: 0; padding-top: 10px; }
+  .end h2::after { left: 50%; margin-left: -43px; }
   .end .cta { margin-top: 8px; }
 
-  footer { padding: 30px 16px max(44px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); text-align: center; color: var(--faint); font-size: 13px; }
-  footer a { color: var(--sub); }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cta { transition: none; } .train, .puff, .arrive i, .mark.ok { animation: none; } }
+  footer { padding: 30px 16px max(44px, env(safe-area-inset-bottom)); background: var(--space); text-align: center; color: rgba(255, 255, 255, .7); font-size: 13px; }
+  footer a { color: #fff; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0 0 14px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cta { transition: none; } .train, .puff, .arrive i, .mark.ok { animation: none; } .draw .ln:not([stroke-dasharray]), .draw .dim, .draw text { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 </style>
 <script src="/js/arrive.js"></script>
 <script type="importmap">
@@ -150,22 +173,34 @@
 </script>
 </head>
 <body>
+<div class="top">
 <header class="bar">
   <a class="brand" href="/"><i class="tri"></i>tetra2585</a>
   <a class="back" href="#contact">お問い合わせ</a>
 </header>
+<p class="arrive"><i></i><span id="x-say">01 採用コンテンツ制作 に到着</span></p>
+<div class="platform" id="plat"><canvas id="x-gl" class="p3d" aria-label="星空の駅に、列車が到着する立体の場面"></canvas><svg viewBox="0 0 720 124" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><style>.tr *{fill:#0E1A38;stroke:#7CC6FF;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.tr .win *,.tr .lamp{fill:#FFD98A;stroke:none}.tr .rod{stroke:#FFD98A}</style><path d="M0 109h720" stroke="rgba(160,205,255,.5)" stroke-width="3"/><path d="M0 115h720" stroke="rgba(160,205,255,.3)" stroke-width="5" stroke-dasharray="3 14"/><g class="train"><g class="tr"><path d="M180 80h10M340 80h10M500 80h15" /><rect x="34" y="38" width="142" height="8" rx="4"/><rect x="30" y="44" width="150" height="44" rx="8"/><g class="win"><rect x="44" y="54" width="18" height="16" rx="3"/><rect x="70" y="54" width="18" height="16" rx="3"/><rect x="96" y="54" width="18" height="16" rx="3"/><rect x="122" y="54" width="18" height="16" rx="3"/><rect x="148" y="54" width="18" height="16" rx="3"/></g><circle cx="60" cy="98" r="9"/><circle cx="150" cy="98" r="9"/><circle cx="60" cy="98" r="2.5"/><circle cx="150" cy="98" r="2.5"/><rect x="194" y="38" width="142" height="8" rx="4"/><rect x="190" y="44" width="150" height="44" rx="8"/><g class="win"><rect x="204" y="54" width="18" height="16" rx="3"/><rect x="230" y="54" width="18" height="16" rx="3"/><rect x="256" y="54" width="18" height="16" rx="3"/><rect x="282" y="54" width="18" height="16" rx="3"/><rect x="308" y="54" width="18" height="16" rx="3"/></g><circle cx="220" cy="98" r="9"/><circle cx="310" cy="98" r="9"/><circle cx="220" cy="98" r="2.5"/><circle cx="310" cy="98" r="2.5"/><rect x="354" y="38" width="142" height="8" rx="4"/><rect x="350" y="44" width="150" height="44" rx="8"/><g class="win"><rect x="364" y="54" width="18" height="16" rx="3"/><rect x="390" y="54" width="18" height="16" rx="3"/><rect x="416" y="54" width="18" height="16" rx="3"/><rect x="442" y="54" width="18" height="16" rx="3"/><rect x="468" y="54" width="18" height="16" rx="3"/></g><circle cx="380" cy="98" r="9"/><circle cx="470" cy="98" r="9"/><circle cx="380" cy="98" r="2.5"/><circle cx="470" cy="98" r="2.5"/><rect x="509" y="26" width="62" height="7" rx="3"/><rect x="515" y="32" width="50" height="56" rx="5"/><g class="win"><rect x="525" y="42" width="24" height="18" rx="3"/></g><path d="M640 54V36h-4v-7h22v7h-4v18z"/><path d="M600 54a11 11 0 0 1 22 0z"/><rect x="565" y="52" width="102" height="36" rx="16"/><path d="M596 53v34M628 53v34" /><rect x="664" y="72" width="8" height="16" rx="2"/><path d="M670 88l30 20h-30z"/><circle cx="535" cy="98" r="9"/><circle cx="590" cy="93" r="14"/><circle cx="626" cy="93" r="14"/><circle cx="657" cy="98" r="9"/><path class="rod" d="M590 93h36"/><circle class="lamp" cx="669" cy="63" r="5"/></g><path d="M674 63l46-20v40z" fill="#FFD98A" opacity=".13"/><circle class="puff" cx="647" cy="20" r="9" fill="#BFE6FF"/><circle class="puff" cx="647" cy="20" r="9" fill="#BFE6FF"/><circle class="puff" cx="647" cy="20" r="9" fill="#BFE6FF"/></g></svg></div>
+</div>
 
 <main class="wrap">
   <div class="hero">
-    <p class="arrive"><i></i><b>TETRA LINE</b><span id="x-say">01 採用コンテンツ制作 に到着</span></p>
-    <div class="sign">
-      <p class="eyebrow"><i class="tri"></i>法人向けサービス</p>
-      <p class="sign-no"><b>01</b><span>STATION</span></p>
-      <h1><span>TETRA</span>採用コンテンツ制作</h1>
-      <div class="sign-adj"><a href="/">← TETRA LINE</a><a href="/apps/">02 iPhone アプリ →</a></div>
-    </div>
-    <div class="platform" id="plat"><canvas id="x-gl" class="p3d" aria-label="星空の駅に、列車が到着する立体の場面"></canvas><svg viewBox="0 0 720 124" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><style>.tr *{fill:#0E1A38;stroke:#7CC6FF;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.tr .win *,.tr .lamp{fill:#FFD98A;stroke:none}.tr .rod{stroke:#FFD98A}</style><path d="M0 109h720" stroke="rgba(160,205,255,.5)" stroke-width="3"/><path d="M0 115h720" stroke="rgba(160,205,255,.3)" stroke-width="5" stroke-dasharray="3 14"/><g class="train"><g class="tr"><path d="M180 80h10M340 80h10M500 80h15" /><rect x="34" y="38" width="142" height="8" rx="4"/><rect x="30" y="44" width="150" height="44" rx="8"/><g class="win"><rect x="44" y="54" width="18" height="16" rx="3"/><rect x="70" y="54" width="18" height="16" rx="3"/><rect x="96" y="54" width="18" height="16" rx="3"/><rect x="122" y="54" width="18" height="16" rx="3"/><rect x="148" y="54" width="18" height="16" rx="3"/></g><circle cx="60" cy="98" r="9"/><circle cx="150" cy="98" r="9"/><circle cx="60" cy="98" r="2.5"/><circle cx="150" cy="98" r="2.5"/><rect x="194" y="38" width="142" height="8" rx="4"/><rect x="190" y="44" width="150" height="44" rx="8"/><g class="win"><rect x="204" y="54" width="18" height="16" rx="3"/><rect x="230" y="54" width="18" height="16" rx="3"/><rect x="256" y="54" width="18" height="16" rx="3"/><rect x="282" y="54" width="18" height="16" rx="3"/><rect x="308" y="54" width="18" height="16" rx="3"/></g><circle cx="220" cy="98" r="9"/><circle cx="310" cy="98" r="9"/><circle cx="220" cy="98" r="2.5"/><circle cx="310" cy="98" r="2.5"/><rect x="354" y="38" width="142" height="8" rx="4"/><rect x="350" y="44" width="150" height="44" rx="8"/><g class="win"><rect x="364" y="54" width="18" height="16" rx="3"/><rect x="390" y="54" width="18" height="16" rx="3"/><rect x="416" y="54" width="18" height="16" rx="3"/><rect x="442" y="54" width="18" height="16" rx="3"/><rect x="468" y="54" width="18" height="16" rx="3"/></g><circle cx="380" cy="98" r="9"/><circle cx="470" cy="98" r="9"/><circle cx="380" cy="98" r="2.5"/><circle cx="470" cy="98" r="2.5"/><rect x="509" y="26" width="62" height="7" rx="3"/><rect x="515" y="32" width="50" height="56" rx="5"/><g class="win"><rect x="525" y="42" width="24" height="18" rx="3"/></g><path d="M640 54V36h-4v-7h22v7h-4v18z"/><path d="M600 54a11 11 0 0 1 22 0z"/><rect x="565" y="52" width="102" height="36" rx="16"/><path d="M596 53v34M628 53v34" /><rect x="664" y="72" width="8" height="16" rx="2"/><path d="M670 88l30 20h-30z"/><circle cx="535" cy="98" r="9"/><circle cx="590" cy="93" r="14"/><circle cx="626" cy="93" r="14"/><circle cx="657" cy="98" r="9"/><path class="rod" d="M590 93h36"/><circle class="lamp" cx="669" cy="63" r="5"/></g><path d="M674 63l46-20v40z" fill="#FFD98A" opacity=".13"/><circle class="puff" cx="647" cy="20" r="9" fill="#BFE6FF"/><circle class="puff" cx="647" cy="20" r="9" fill="#BFE6FF"/><circle class="puff" cx="647" cy="20" r="9" fill="#BFE6FF"/></g></svg></div>
+    <p class="plate"><b>01</b><span>法人向けサービスの駅<strong>工房の星</strong></span></p>
+    <h1><span>TETRA</span>採用コンテンツ制作</h1>
+    <p class="catch">採用コンテンツを、<br>一社ずつ組み立てます。</p>
     <p class="lead">募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。</p>
+    <svg class="draw" viewBox="0 0 390 330" aria-label="採用ページを組み立てている図面">
+    <path class="hair" d="M0 300h390M195 10v310"/>
+    <rect class="ln" x="124" y="30" width="142" height="262" rx="16"/><path class="ln" d="M172 42h46"/>
+    <rect class="ln" x="138" y="62" width="114" height="62" rx="4"/><path class="ln" d="M138 124l34-30 26 20 20-14 34 24"/>
+    <path class="ln" d="M138 142h114M138 156h84M138 170h100"/>
+    <rect class="ln" x="138" y="190" width="114" height="52" rx="4" stroke-dasharray="6 5"/>
+    <rect class="ln" x="150" y="254" width="90" height="24" rx="12"/>
+    <g transform="translate(286 176) rotate(8)"><rect class="ln" width="84" height="44" rx="4" fill="#142C6E"/><circle class="ln" cx="26" cy="22" r="9"/><circle class="ln" cx="58" cy="22" r="9"/></g>
+    <path class="dim" d="M286 214l-34 8"/><path class="dim" d="M124 306h142M124 301v10M266 301v10"/><text class="dimt" x="195" y="324" text-anchor="middle">応募者のスマホに合わせて作る</text>
+    <path class="dim" d="M112 62H70M112 124H70M76 62v62"/><text x="12" y="88">仕事の</text><text x="12" y="104">写真</text>
+    <path class="dim" d="M112 142H70M112 170H70M76 142v28"/><text x="12" y="160">仕事内容</text>
+    <text x="296" y="160">仕事体験</text><text x="296" y="246" class="dimt">はめ込む</text>
+  </svg>
     <a class="cta" href="mailto:sales@tetra2585.com?subject=TETRA%20%E6%8E%A1%E7%94%A8%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87&amp;body=%E4%BB%A5%E4%B8%8B%E3%82%92%E3%81%94%E8%A8%98%E5%85%A5%E3%81%AE%E3%81%86%E3%81%88%E3%80%81%E3%81%8A%E9%80%81%E3%82%8A%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E3%82%8F%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A7%E6%A7%8B%E3%81%84%E3%81%BE%E3%81%9B%E3%82%93%E3%80%82%0A%0A%E2%96%A0%20%E4%BC%9A%E7%A4%BE%E5%90%8D%3A%0A%E2%96%A0%20%E3%81%94%E6%8B%85%E5%BD%93%E8%80%85%E5%90%8D%3A%0A%E2%96%A0%20%E5%8B%9F%E9%9B%86%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E8%81%B7%E7%A8%AE%3A%0A%E2%96%A0%20%E3%81%94%E5%B8%8C%E6%9C%9B%E3%81%AE%E5%88%B6%E4%BD%9C%E5%86%85%E5%AE%B9%20%28%E6%8E%A1%E7%94%A8%E3%83%9A%E3%83%BC%E3%82%B8%20/%20%E4%BB%95%E4%BA%8B%E4%BD%93%E9%A8%93%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%20/%20%E3%82%BB%E3%83%83%E3%83%88%E5%88%B6%E4%BD%9C%29%3A%0A%E2%96%A0%20%E3%81%94%E5%B8%8C%E6%9C%9B%E3%81%AE%E6%99%82%E6%9C%9F%3A%0A%E2%96%A0%20%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%3A%0A" data-from="hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>制作について相談する</a>
     <p class="fine">メールの作成画面が開きます。お問い合わせの時点で料金は発生しません。</p>
   </div>
@@ -292,6 +327,15 @@
     </dl>
   </section>
 
+  <section id="bench">
+    <h2>工房の作業台</h2>
+    <p class="sub">この星で制作しているサービスです。</p>
+    <ol class="bench">
+      <li class="now"><i>一</i><div><b>採用コンテンツ制作</b><span>採用ページ、仕事体験コンテンツ、セット制作</span></div></li>
+      <li class="soon"><i>二</i><div><b>次の作業台は、準備中です</b><span>サービスが増えると、ここに並びます</span></div></li>
+    </ol>
+  </section>
+
   <section class="end">
     <h2>まずは、募集職種をお聞かせください。</h2>
     <a class="cta" href="mailto:sales@tetra2585.com?subject=TETRA%20%E6%8E%A1%E7%94%A8%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87&amp;body=%E4%BB%A5%E4%B8%8B%E3%82%92%E3%81%94%E8%A8%98%E5%85%A5%E3%81%AE%E3%81%86%E3%81%88%E3%80%81%E3%81%8A%E9%80%81%E3%82%8A%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E3%82%8F%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A7%E6%A7%8B%E3%81%84%E3%81%BE%E3%81%9B%E3%82%93%E3%80%82%0A%0A%E2%96%A0%20%E4%BC%9A%E7%A4%BE%E5%90%8D%3A%0A%E2%96%A0%20%E3%81%94%E6%8B%85%E5%BD%93%E8%80%85%E5%90%8D%3A%0A%E2%96%A0%20%E5%8B%9F%E9%9B%86%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E8%81%B7%E7%A8%AE%3A%0A%E2%96%A0%20%E3%81%94%E5%B8%8C%E6%9C%9B%E3%81%AE%E5%88%B6%E4%BD%9C%E5%86%85%E5%AE%B9%20%28%E6%8E%A1%E7%94%A8%E3%83%9A%E3%83%BC%E3%82%B8%20/%20%E4%BB%95%E4%BA%8B%E4%BD%93%E9%A8%93%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%20/%20%E3%82%BB%E3%83%83%E3%83%88%E5%88%B6%E4%BD%9C%29%3A%0A%E2%96%A0%20%E3%81%94%E5%B8%8C%E6%9C%9B%E3%81%AE%E6%99%82%E6%9C%9F%3A%0A%E2%96%A0%20%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%3A%0A" data-from="bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>制作について相談する</a>
@@ -300,7 +344,8 @@
 </main>
 
 <footer>
-  <div>© 2026 KEISUKE TOMONAGA · TETRA 採用コンテンツ制作</div>
+  <nav><a href="/apps/">02 おもちゃ箱の星 (iPhone アプリ)</a><a href="/niko/">03 ステージの星 (テトラニコ)</a></nav>
+  <div>© 2026 KEISUKE TOMONAGA / TETRA 採用コンテンツ制作</div>
   <div><a href="/">tetra2585.com</a></div>
 </footer>
 
@@ -392,7 +437,7 @@
 var plat = document.getElementById('plat'), ok = false;
 try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
 if (plat && ok && !/[?&]flat=1/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  window.__tl3d = { mode: 'hero' }; plat.classList.add('on3d');
+  window.__tl3d = { mode: 'hero', far: 12, up: 2.4 }; plat.classList.add('on3d');
   import('/js/line3d.js').catch(function (e) { console.warn('3D を開けませんでした', e); plat.classList.remove('on3d'); });
 }
 </script>
