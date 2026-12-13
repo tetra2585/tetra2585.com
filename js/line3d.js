@@ -14,6 +14,22 @@ const STOPS = [
   { no: '03', name: 'テトラニコ', desc: 'tetra2585 の公式ナビゲーター。自己紹介、ダンス、AR。', go: 'テトラニコに会う', href: '/niko/', color: '#C9A6FF', u: .94 },
   { no: '+', name: 'この先、建設中', desc: '新しい駅を、つくっています。', go: '', href: '', color: '#A9BAD8', u: 1.26 }
 ];
+// ことば。?lang= → 前に選んだもの (apps-lang。/apps/ や /niko/ と共通) → 端末の言語、の順で決める。英語の文は、ここと index.html の data-en
+const EN = (() => { const fixed = (window.__tl3d || {}).lang; if (fixed) return fixed === 'en';   // 日本語だけのページは、__tl3d.lang = 'ja' で固定する
+  const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (q === 'ja' || q === 'en') return q === 'en';
+  try { const v = localStorage.getItem('apps-lang'); if (v === 'ja' || v === 'en') return v === 'en'; } catch (e) {}
+  return (navigator.language || 'en').toLowerCase().indexOf('ja') !== 0; })();
+if (EN) [
+  { name: 'Recruitment Content', desc: 'Custom recruiting pages and web content that lets applicants try the job, built for each role.', go: 'Services and pricing (Japanese)' },
+  { name: 'iPhone Apps', desc: 'Small iPhone apps for kinder days.', go: 'See the apps' },
+  { name: 'Tetra Niko', desc: 'The official navigator of tetra2585. Intro, dance and AR.', go: 'Meet Tetra Niko' },
+  { name: 'Under construction', desc: 'A new station is being built.' }
+].forEach((t, i) => Object.assign(STOPS[i], t));
+const T = EN
+  ? { arrived: (s) => 'Arrived at ' + s.no + ' ' + s.name, next: (s) => 'Next: ' + s.no + ' ' + s.name, to: (s) => 'To ' + s.no + ' ' + s.name, soon: (s) => 'Arriving at ' + s.no + ' ' + s.name, goTo: (s) => 'Go to ' + (s.href ? s.no + ' ' : '') + s.name,
+      ahead: 'Under construction ahead', depart: 'Departing', made: 'Your constellation is complete', toot: 'Choo choo!', on: '♪ Sound ON', off: '♪ Sound OFF', light: ' · light' }
+  : { arrived: (s) => s.no + ' ' + s.name + ' に到着', next: (s) => '次は ' + s.no + ' ' + s.name, to: (s) => s.no + ' ' + s.name + ' へ', soon: (s) => 'まもなく、' + s.no + ' ' + s.name, goTo: (s) => (s.href ? s.no + ' ' : '') + s.name + ' へ',
+      ahead: 'この先は、建設中です', depart: '発車します', made: 'あなたの星座が、できました', toot: 'ポーーッ', on: '♪ 音 ON', off: '♪ 音 OFF', light: ' · 軽量' };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById('x-' + id) || document.createElement('div'), PI = Math.PI;   // 無い部品は、空の箱で受ける
 const canvas = $('gl');
@@ -322,7 +338,7 @@ function signTex(st) {
   x.fillStyle = st.color; x.fillRect(8, 330, 1008, 16);
   x.textBaseline = 'middle'; x.font = '800 150px Outfit, sans-serif'; x.fillText(st.no, 60, 130);
   x.font = '800 34px Outfit, sans-serif'; x.fillText('S T A T I O N', 300, 80);
-  x.fillStyle = '#F2F8FF'; x.font = '900 78px "Zen Maru Gothic", sans-serif'; x.fillText(st.name, 296, 170);
+  x.fillStyle = '#F2F8FF'; let px = 78; do { x.font = '900 ' + px + 'px "Zen Maru Gothic", sans-serif'; } while (x.measureText(st.name).width > 680 && (px -= 4) > 40); x.fillText(st.name, 296, 170);   // 長い駅名は、看板に収まるまで小さくする
   x.fillStyle = '#A9BAD8'; x.font = '700 30px Outfit, sans-serif'; x.fillText('TETRA LINE', 60, 378);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
@@ -493,7 +509,7 @@ STOPS.forEach((st, i) => {
     for (let n = 0; n < 7; n++) k.add(box(2.2, .09, .28), FLOOR, [Math.sin(n * 2.1) * .5, -.1 + n * .12, 18 + n * 1.6], [n * .08, n * .13, n * .06]);
     k.add(box(.1, .1, 4.5), new THREE.MeshBasicMaterial({ color: 0x8fd0ff }), [-.72, .4, 22], [.1, .2, .2]); k.add(box(.1, .1, 3.5), new THREE.MeshBasicMaterial({ color: 0x8fd0ff }), [.9, .9, 25], [-.15, -.2, .1]);
     k.add(cylY(.05, .05, 2.2, 6), STEEL, [-2.4, 1.1, 12]);
-    const pl = label('この先、建設中', 2.6, .6, 70, '#F2F8FF'); pl.material.depthWrite = true; pl.position.set(-2.4, 2.3, 12.02); g.add(pl);
+    const pl = label(STOPS[STOPS.length - 1].name, 2.6, .6, EN ? 50 : 70, '#F2F8FF'); pl.material.depthWrite = true; pl.position.set(-2.4, 2.3, 12.02); g.add(pl);
     const bk = new THREE.Mesh(plane(2.8, .8), BODY2); bk.position.set(-2.4, 2.3, 12); g.add(bk);
   }
   g.add(k.build(eMat));
@@ -512,7 +528,7 @@ const myStars = [];
 function placeStar(pos) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe9b8, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); s.position.copy(pos); s.scale.setScalar(.1); s.userData.t = 0; scene.add(s); myStars.push(s);
   if (myStars.length > 1) scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([myStars[myStars.length - 2].position, pos]), new THREE.LineBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: .45 })));
-  if (myStars.length === 5) { say('あなたの星座が、できました'); bell(); }
+  if (myStars.length === 5) { say(T.made); bell(); }
 }
 
 /* ---------- 音 (押したときだけ鳴る) ---------- */
@@ -526,7 +542,7 @@ function noise(t, dur, freq, q, vol) { const s = AC.createBufferSource(), f = AC
 function whistle() { if (!sndOn) return; const t = AC.currentTime; [587, 740, 880].forEach((f) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f * .96, t); o.frequency.linearRampToValueAtTime(f, t + .14); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.11, t + .07); g.gain.setValueAtTime(.11, t + .75); g.gain.exponentialRampToValueAtTime(.001, t + 1.4); o.connect(g).connect(master); o.start(t); o.stop(t + 1.45); }); noise(t, 1.2, 2600, .8, .05); }
 function chuff() { if (!sndOn) return; noise(AC.currentTime, .16, 520, .9, .22); }
 function bell() { if (!sndOn) return; const t = AC.currentTime; [1320, 1980, 2640].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.12 / (i + 1), t); g.gain.exponentialRampToValueAtTime(.001, t + 1.5); o.connect(g).connect(master); o.start(t); o.stop(t + 1.55); }); }
-$('snd').addEventListener('click', () => { sndOn = !sndOn; if (sndOn) { audio(); bell(); } $('snd').textContent = sndOn ? '♪ 音 ON' : '♪ 音 OFF'; $('snd').setAttribute('aria-pressed', sndOn); });
+$('snd').addEventListener('click', () => { sndOn = !sndOn; if (sndOn) { audio(); bell(); } $('snd').textContent = sndOn ? T.on : T.off; $('snd').setAttribute('aria-pressed', sndOn); });
 
 /* ---------- 画面の文字 ---------- */
 function say(t) { $('say').textContent = t; }
@@ -539,7 +555,7 @@ function showCard(i) {
   const go = $('c-go'); go.hidden = !st.href; go.textContent = st.go + ' ▶'; go.href = st.href || '#';
   card.classList.add('on'); $('hint').classList.add('off'); $('title').classList.add('off');
 }
-const dotBtns = STOPS.map((st, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', st.color); b.setAttribute('aria-label', (st.href ? st.no + ' ' : '') + st.name + ' へ'); b.innerHTML = '<i></i>'; b.addEventListener('click', () => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * i / (STOPS.length - 1), behavior: REDUCED ? 'auto' : 'smooth' })); $('dots').appendChild(b); return b; });
+const dotBtns = STOPS.map((st, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', st.color); b.setAttribute('aria-label', T.goTo(st)); b.innerHTML = '<i></i>'; b.addEventListener('click', () => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * i / (STOPS.length - 1), behavior: REDUCED ? 'auto' : 'smooth' })); $('dots').appendChild(b); return b; });
 
 /* ---------- 進み方 ---------- */
 const HS = STOPS[Math.max(0, Math.min(STOPS.length - 2, +(window.__tl3d || {}).stop || 0))];     // 枠の中で見せる駅
@@ -570,7 +586,7 @@ canvas.addEventListener('pointerdown', (e) => { downXY = [e.clientX, e.clientY];
 canvas.addEventListener('pointerup', (e) => {
   if (!downXY || Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 10) return;
   const rc = canvas.getBoundingClientRect(); ndc.set((e.clientX - rc.left) / rc.width * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1); ray.setFromCamera(ndc, camera);
-  if (ray.intersectObject(train, true).length) { for (let i = 0; i < 10; i++) setTimeout(() => puff(1.5), i * 45); whistle(); say('ポーーッ'); return; }
+  if (ray.intersectObject(train, true).length) { for (let i = 0; i < 10; i++) setTimeout(() => puff(1.5), i * 45); whistle(); say(T.toot); return; }
   placeStar(ray.ray.origin.clone().addScaledVector(ray.ray.direction, 26 + Math.random() * 10));
 });
 
@@ -626,7 +642,7 @@ let left = 0, leaving = 0;
 $('c-go').addEventListener('click', (e) => {
   const st = STOPS[shown]; if (!st || !st.href || !window.__tlVeil || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
   e.preventDefault(); if (leaving) return; leaving = 1;
-  say(st.no + ' ' + st.name + ' へ'); target = dist + 45;
+  say(T.to(st)); target = dist + 45;
   setTimeout(() => window.__tlVeil.depart(st, () => { location.href = st.href; }), 520);
 });
 // 戻るボタンで帰ってきたら、幕を外して駅に戻す
@@ -637,9 +653,9 @@ function advance(dt) {
   // 列車: 目的の位置へ、加速と減速をつけて進む
   const hold = intro > .55 ? 0 : 1, gap = (target - dist) * hold, want = Math.max(-26, Math.min(26, gap * 1.4)); vel += (want - vel) * Math.min(1, dt * 2.2); dist += vel * dt;
   const near = STOPS.findIndex((s) => Math.abs(s.d - dist) < .5), arrived = near >= 0 && Math.abs(vel) < .7 && Math.abs(target - STOPS[near].d) < .5;
-  if (arrived && !wasArrived) { arrivedAt = near; say(STOPS[near].href ? STOPS[near].no + ' ' + STOPS[near].name + ' に到着' : 'この先は、建設中です'); showCard(near); bell(); for (let i = 0; i < 6; i++) setTimeout(() => puff(.8), i * 70); for (let i = 0; i < 5; i++) setTimeout(steam, i * 90); dotBtns.forEach((b, j) => b.classList.toggle('on', j === near)); }
-  if (!arrived && wasArrived) { showCard(-1); const nx = STOPS.find((s) => (target > dist ? s.d > dist + 1 : s.d < dist - 1)); if (!leaving) say(nx && nx.href ? '次は ' + nx.no + ' ' + nx.name : '発車します'); whistle(); for (let i = 0; i < 7; i++) setTimeout(steam, i * 80); dotBtns.forEach((b) => b.classList.remove('on')); }
-  if (intro > 0 && intro < .55 && !left) { left = 1; say('次は ' + STOPS[0].no + ' ' + STOPS[0].name); for (let i = 0; i < 7; i++) setTimeout(steam, i * 80); }
+  if (arrived && !wasArrived) { arrivedAt = near; say(STOPS[near].href ? T.arrived(STOPS[near]) : T.ahead); showCard(near); bell(); for (let i = 0; i < 6; i++) setTimeout(() => puff(.8), i * 70); for (let i = 0; i < 5; i++) setTimeout(steam, i * 90); dotBtns.forEach((b, j) => b.classList.toggle('on', j === near)); }
+  if (!arrived && wasArrived) { showCard(-1); const nx = STOPS.find((s) => (target > dist ? s.d > dist + 1 : s.d < dist - 1)); if (!leaving) say(nx && nx.href ? T.next(nx) : T.depart); whistle(); for (let i = 0; i < 7; i++) setTimeout(steam, i * 80); dotBtns.forEach((b) => b.classList.remove('on')); }
+  if (intro > 0 && intro < .55 && !left) { left = 1; say(T.next(STOPS[0])); for (let i = 0; i < 7; i++) setTimeout(steam, i * 80); }
   wasArrived = arrived;
   look += ((arrived ? 1 : 0) - look) * Math.min(1, dt * 1.5);
   px += (tx - px) * Math.min(1, dt * 3); py += (ty - py) * Math.min(1, dt * 3);
@@ -666,12 +682,12 @@ function draw(dt) {
   if (useBloom) composer.render(dt); else renderer.render(scene, camera);
   // 滑らかさを測る。足りなければ、にじみを切り、解像度を下げる
   fpsN++; fpsT += dt;
-  if (fpsT >= 1) { const f = Math.round(fpsN / fpsT); $('fps').textContent = f + 'fps' + (useBloom ? '' : ' · 軽量'); if (f < 38 && time > 3) { if (++lowHits >= 2) { if (useBloom) useBloom = false; else if (DPR > 1) { DPR = Math.max(1, DPR - .5); resize(); } lowHits = 0; } } else lowHits = 0; fpsN = 0; fpsT = 0; window.__fps = f; }
+  if (fpsT >= 1) { const f = Math.round(fpsN / fpsT); $('fps').textContent = f + 'fps' + (useBloom ? '' : T.light); if (f < 38 && time > 3) { if (++lowHits >= 2) { if (useBloom) useBloom = false; else if (DPR > 1) { DPR = Math.max(1, DPR - .5); resize(); } lowHits = 0; } } else lowHits = 0; fpsN = 0; fpsT = 0; window.__fps = f; }
 }
 const AT = new URLSearchParams(location.search).get('at');
 if (AT != null && STOPS[+AT]) { dist = target = STOPS[+AT].d; look = 1; intro = 0; $('title').classList.add('off'); }
 if (new URLSearchParams(location.search).get('intro') === '0' || REDUCED) intro = 0;
-if (HERO) { intro = 0; left = 1; target = HS.d; dist = AT != null ? target : target - 42; say('まもなく、' + HS.no + ' ' + HS.name); }
+if (HERO) { intro = 0; left = 1; target = HS.d; dist = AT != null ? target : target - 42; say(T.soon(HS)); }
 place(0); cam(0, true); curL.copy(camL);
 requestAnimationFrame((t) => { last = t; tick(t); });
 window.__lab = { get dist() { return dist; }, get arrived() { return arrivedAt; }, get calls() { return renderer.info.render.calls; }, STOPS,

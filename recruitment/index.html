@@ -437,7 +437,7 @@
 var plat = document.getElementById('plat'), ok = false;
 try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
 if (plat && ok && !/[?&]flat=1/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  window.__tl3d = { mode: 'hero', far: 12, up: 2.4 }; plat.classList.add('on3d');
+  window.__tl3d = { mode: 'hero', far: 12, up: 2.4, lang: 'ja' };   // このページは日本語だけ。駅の看板と到着の文も日本語にする plat.classList.add('on3d');
   import('/js/line3d.js').catch(function (e) { console.warn('3D を開けませんでした', e); plat.classList.remove('on3d'); });
 }
 </script>

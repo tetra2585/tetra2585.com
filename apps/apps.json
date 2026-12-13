@@ -244,6 +244,67 @@
       ],
       "support": "https://tetra2585.github.io/pashlo-legal/support/",
       "mascot": "assets/pashlo-mascot.png"
+    },
+    {
+      "id": "unloopiq",
+      "name": "UNLOOPIQ",
+      "storeId": "6843449904",
+      "ja": {
+        "tagline": "頭に残る曲から、いまに戻る",
+        "desc": "頭の中で曲がくり返して気になるときに。言葉・記憶・呼吸などの短い課題で、注意をいまの行動へ切り替える1分リセット。アカウント不要で、オフラインでも使えます。",
+        "feats": [
+          [
+            "▶️",
+            "1タップで始まる、無料の1分コース"
+          ],
+          [
+            "🧩",
+            "言葉・記憶・呼吸など、15の短いプログラム"
+          ],
+          [
+            "🔒",
+            "記録は端末の中だけ。登録も広告もなし"
+          ]
+        ],
+        "price": "クイックと基本のプログラムは無料。Pro（買い切り）と Plus（定期購入）もあります",
+        "mascotAlt": "リル",
+        "niko": "頭の中で曲が回るときは、1分の課題で、いまに戻る。"
+      },
+      "en": {
+        "tagline": "Short resets for stuck songs",
+        "desc": "Song stuck on repeat? Try a one-minute reset: short word, memory and breathing tasks that help you turn your attention back to what you were doing. No account needed, and it works offline.",
+        "feats": [
+          [
+            "▶️",
+            "A free one-minute course starts with one tap"
+          ],
+          [
+            "🧩",
+            "15 short programs: words, memory, breathing and more"
+          ],
+          [
+            "🔒",
+            "Records stay on your device. No sign-up, no ads"
+          ]
+        ],
+        "price": "Quick and the core programs are free. Pro (one-time) and Plus (subscription) are also available",
+        "mascotAlt": "Ril",
+        "niko": "When a song loops in your head, a one-minute task brings you back."
+      },
+      "theme": {
+        "glow": "rgba(156,138,216,.42)",
+        "tint": "rgba(156,138,216,.26)",
+        "accent": "#5CC8E8",
+        "accent2": "#C6B9EC"
+      },
+      "icon": "icons/unloopiq.jpg",
+      "screens": [
+        "home",
+        "task",
+        "result"
+      ],
+      "support": "https://tetra2585.github.io/unloopiq-legal/support/",
+      "mascot": "assets/unloopiq-mascot.png"
     }
   ]
 }

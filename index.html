@@ -131,6 +131,8 @@
   html.is3d, html.is3d body { background: #050914; }
   html.is3d body { overscroll-behavior-y: none; }
   html.is3d #x3d { display: block; }
+  html[lang="en"] h1, html[lang="en"] .xtitle b { letter-spacing: 0; }
+  .bar .xpill { margin-left: 8px; }
   html.is3d .sky, html.is3d .bar, html.is3d body > .board, html.is3d main, html.is3d footer, html.is3d .mine { display: none; }
   #x-gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
   #x-spacer { height: 400vh; }
@@ -178,6 +180,16 @@
   footer a { color: var(--sub); margin-left: 12px; }
 </style>
 <script>
+/* ことばを、描く前に決める。?lang= → 前に選んだもの (apps-lang。/apps/ や /niko/ と共通) → 端末の言語、の順。
+   英語の文は、各部品の data-en に書く (下の __lang が入れ替える)。動きの中で出す文は、このページの L と /js/line3d.js の T */
+(function () {
+  var l = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  if (l !== 'ja' && l !== 'en') { l = ''; try { var v = localStorage.getItem('apps-lang'); if (v === 'ja' || v === 'en') l = v; } catch (e) {} }
+  if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+  document.documentElement.lang = l;
+})();
+</script>
+<script>
 /* 立体で見せるか、文字で見せるかを、描く前に決める。立体が使えない端末、動きを減らす設定、?flat=1 のときは文字の表示 */
 (function () {
   var ok = false;
@@ -193,19 +205,20 @@
 <body>
 <!-- 立体の表示。使えない端末では出さず、下の文字の表示を見せる -->
 <div id="x3d">
-  <canvas id="x-gl" aria-label="星空の中を、列車が駅へ走る立体の場面"></canvas>
+  <canvas id="x-gl" aria-label="星空の中を、列車が駅へ走る立体の場面" data-en-label="A 3D scene of a train running to stations through a starry sky"></canvas>
   <div id="x-spacer"></div>
   <div class="xui xtop">
     <span class="xbrand"><i></i>tetra2585</span>
     <span class="xtools">
-      <button class="xpill" id="x-tilt" type="button" hidden>傾きで見る</button>
-      <button class="xpill" id="x-snd" type="button" aria-pressed="false">♪ 音 OFF</button>
+      <button class="xpill" id="x-tilt" type="button" hidden data-en="Tilt">傾きで見る</button>
+      <button class="xpill" id="x-snd" type="button" aria-pressed="false" data-en="♪ Sound OFF">♪ 音 OFF</button>
+      <button class="xpill" type="button" data-setlang="en" data-en="日本語" lang="en">EN</button>
     </span>
   </div>
-  <nav class="xui xdots" id="x-dots" aria-label="駅"></nav>
+  <nav class="xui xdots" id="x-dots" aria-label="駅" data-en-label="Stations"></nav>
   <div class="xui xfps" id="x-fps" hidden></div>
-  <div class="xui xboard"><p><i></i><b>TETRA LINE</b><span id="x-say" aria-live="polite">まもなく、発車します</span></p></div>
-  <div class="xui xtitle" id="x-title" aria-hidden="true"><b>星をめぐる、<br>ひとつの路線。</b><span>法人向けの採用コンテンツ制作と、iPhone アプリの開発を行っています。気になる駅で、降りてください。</span></div>
+  <div class="xui xboard"><p><i></i><b>TETRA LINE</b><span id="x-say" aria-live="polite" data-en="Departing soon">まもなく、発車します</span></p></div>
+  <div class="xui xtitle" id="x-title" aria-hidden="true"><b data-en="One line,&lt;br&gt;through the stars.">星をめぐる、<br>ひとつの路線。</b><span data-en="We make recruitment content for companies and iPhone apps. Get off at any station you like.">法人向けの採用コンテンツ制作と、iPhone アプリの開発を行っています。気になる駅で、降りてください。</span></div>
   <div class="xui xdock">
     <div class="xcard" id="x-card">
       <p class="xno"><b id="x-c-no">01</b><span>STATION</span></p>
@@ -214,23 +227,24 @@
       <a class="xgo" id="x-c-go" href="#"></a>
     </div>
   </div>
-  <div class="xui xhint" id="x-hint">スクロールで、次の駅へ。夜空と列車は、タップできます。<small>© 2026 KEISUKE TOMONAGA　<a href="/?flat=1">文字で見る</a></small></div>
+  <div class="xui xhint" id="x-hint"><span data-en="Scroll to the next station. Tap the sky or the train.">スクロールで、次の駅へ。夜空と列車は、タップできます。</span><small>© 2026 KEISUKE TOMONAGA　<a href="/?flat=1" data-en="Text version">文字で見る</a></small></div>
 </div>
 <div class="sky" id="sky" aria-hidden="true"><div class="milky"></div><canvas id="stars"></canvas></div>
 
 <header class="bar">
   <a class="brand" href="/"><i class="tri"></i>tetra2585</a>
   <small>KEISUKE TOMONAGA</small>
-  <button type="button" class="snd" id="snd" aria-pressed="false" hidden>♪ 音 OFF</button>
+  <button type="button" class="snd" id="snd" aria-pressed="false" hidden data-en="♪ Sound OFF">♪ 音 OFF</button>
+  <button class="xpill" type="button" data-setlang="en" data-en="日本語" lang="en">EN</button>
 </header>
 <div class="board" id="board" hidden><i></i><b>TETRA LINE</b><span id="say" aria-live="polite"></span></div>
 
 <main>
   <div class="top">
     <p class="eyebrow">TETRA LINE</p>
-    <h1>星をめぐる、<br>ひとつの路線。</h1>
-    <p class="lead">法人向けの採用コンテンツ制作と、iPhone アプリの開発を行っています。気になる駅で、降りてください。</p>
-    <p class="hint" id="hint" hidden>夜空をタップすると、星を置けます。列車にも、さわれます。</p>
+    <h1 data-en="One line,&lt;br&gt;through the stars.">星をめぐる、<br>ひとつの路線。</h1>
+    <p class="lead" data-en="We make recruitment content for companies and iPhone apps. Get off at any station you like.">法人向けの採用コンテンツ制作と、iPhone アプリの開発を行っています。気になる駅で、降りてください。</p>
+    <p class="hint" id="hint" hidden data-en="Tap the night sky to place a star. You can touch the train, too.">夜空をタップすると、星を置けます。列車にも、さわれます。</p>
   </div>
 
   <!-- 駅を足すとき: <li class="stop"> を 1 つ足す。--sc は星の色。番号は上から順に自動で付く -->
@@ -239,44 +253,61 @@
       <button type="button" class="star"></button>
       <div class="sign">
         <p class="no"><span></span><small>STATION</small></p>
-        <h2>採用コンテンツ制作</h2>
+        <h2 data-en="Recruitment Content">採用コンテンツ制作</h2>
         <p class="en">FOR BUSINESS</p>
-        <p class="what">募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。</p>
-        <a class="go" href="/recruitment/">サービス内容・料金のご案内<i></i></a>
+        <p class="what" data-en="Custom recruiting pages and web content that lets applicants try the job, built for each role.">募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。</p>
+        <a class="go" href="/recruitment/" data-en="Services and pricing (Japanese)&lt;i&gt;&lt;/i&gt;">サービス内容・料金のご案内<i></i></a>
       </div>
     </li>
     <li class="stop" style="--sc:#4FB3FF">
       <button type="button" class="star"></button>
       <div class="sign">
         <p class="no"><span></span><small>STATION</small></p>
-        <h2>iPhone アプリ</h2>
+        <h2 data-en="iPhone Apps">iPhone アプリ</h2>
         <p class="en">APPS</p>
-        <p class="what">毎日を、ちょっとやさしくする iPhone アプリの一覧です。</p>
-        <a class="go" href="/apps/">アプリ一覧を見る<i></i></a>
+        <p class="what" data-en="Small iPhone apps for kinder days.">毎日を、ちょっとやさしくする iPhone アプリの一覧です。</p>
+        <a class="go" href="/apps/" data-en="See the apps&lt;i&gt;&lt;/i&gt;">アプリ一覧を見る<i></i></a>
       </div>
     </li>
     <li class="stop" style="--sc:#C9A6FF">
       <button type="button" class="star"></button>
       <div class="sign">
         <p class="no"><span></span><small>STATION</small></p>
-        <h2>テトラニコ</h2>
+        <h2 data-en="Tetra Niko">テトラニコ</h2>
         <p class="en">TETRA NIKO</p>
-        <p class="what">tetra2585 の公式ナビゲーター。自己紹介、ダンス、AR。</p>
-        <a class="go" href="/niko/">テトラニコに会う<i></i></a>
+        <p class="what" data-en="The official navigator of tetra2585. Intro, dance and AR.">tetra2585 の公式ナビゲーター。自己紹介、ダンス、AR。</p>
+        <a class="go" href="/niko/" data-en="Meet Tetra Niko&lt;i&gt;&lt;/i&gt;">テトラニコに会う<i></i></a>
       </div>
     </li>
-    <li class="next" id="next">この先、建設中</li>
+    <li class="next" id="next" data-en="Under construction ahead">この先、建設中</li>
   </ol>
 </main>
 
-<footer>© 2026 KEISUKE TOMONAGA<a id="to3d" href="/" hidden>立体で見る</a></footer>
+<footer>© 2026 KEISUKE TOMONAGA<a id="to3d" href="/" hidden data-en="3D version">立体で見る</a></footer>
 
 <script>
+/* ことばの入れ替え。英語のときだけ、data-en の文に替える。切り替えのボタンは、選んだことばを覚えて読み込み直す */
+(function () {
+  var en = document.documentElement.lang === 'en';
+  if (en) {
+    [].forEach.call(document.querySelectorAll('[data-en]'), function (e) { e.innerHTML = e.getAttribute('data-en'); });
+    [].forEach.call(document.querySelectorAll('[data-en-label]'), function (e) { e.setAttribute('aria-label', e.getAttribute('data-en-label')); });
+    var d = document.querySelector('meta[name="description"]'); if (d) d.content = 'The site of tetra2585 (KEISUKE TOMONAGA): recruitment content for companies and iPhone apps.';
+  }
+  [].forEach.call(document.querySelectorAll('[data-setlang]'), function (b) {
+    var to = en ? 'ja' : 'en'; b.lang = to; b.setAttribute('aria-label', en ? '日本語で見る' : 'View in English');
+    b.addEventListener('click', function () { try { localStorage.setItem('apps-lang', to); } catch (e) {} var u = new URL(location.href); u.searchParams.delete('lang'); try { localStorage.getItem('apps-lang'); } catch (e) { u.searchParams.set('lang', to); } location.replace(u.pathname + u.search); });
+  });
+})();
 /* 文字の表示。立体が使えるときは動かさない (立体の読み込みに失敗したら、あとから呼ぶ) */
 window.__flat = function () {
   if (document.documentElement.classList.contains('is3d')) return;
   if (/[?&]flat=1/.test(location.search)) document.getElementById('to3d').hidden = false;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = document.documentElement.lang === 'en';
+  var TX = EN
+    ? { on: '♪ Sound ON', off: '♪ Sound OFF', stop: function (n) { return 'Stop at ' + n; }, first: 'Start', building: 'Under construction', arrived: function (n) { return 'Arrived at ' + n; }, toot: 'Choo choo!', depart: 'Departing. Next: ', soon: 'Next: ', star: 'Star placed. Add another one', made: 'Your constellation is complete' }
+    : { on: '♪ 音 ON', off: '♪ 音 OFF', stop: function (n) { return n + ' に停まる'; }, first: '始発', building: '建設中', arrived: function (n) { return n + ' に到着'; }, toot: 'ポーーーッ', depart: '発車します。次は ', soon: 'まもなく ', star: '星を置きました。もうひとつ、どうぞ', made: 'あなたの星座が、できました' };
   var NS = 'http://www.w3.org/2000/svg';
   var route = document.getElementById('route');
   var stops = [].slice.call(route.querySelectorAll('.stop'));
@@ -349,21 +380,21 @@ window.__flat = function () {
   }
   if (window.AudioContext || window.webkitAudioContext) {
     sndBtn.hidden = false;
-    sndBtn.addEventListener('click', function () { sound = !sound; sndBtn.setAttribute('aria-pressed', sound); sndBtn.textContent = sound ? '♪ 音 ON' : '♪ 音 OFF'; if (sound) { audio(); whistle(); } });
+    sndBtn.addEventListener('click', function () { sound = !sound; sndBtn.setAttribute('aria-pressed', sound); sndBtn.textContent = sound ? TX.on : TX.off; if (sound) { audio(); whistle(); } });
   }
 
   // 番号と呼び名
   stops.forEach(function (li, i) {
     var no = ('0' + (i + 1)).slice(-2);
     li.querySelector('.no span').textContent = no;
-    li.querySelector('.star').setAttribute('aria-label', no + ' ' + li.querySelector('h2').textContent + ' に停まる');
+    li.querySelector('.star').setAttribute('aria-label', TX.stop(no + ' ' + li.querySelector('h2').textContent));
     names.push(no + ' ' + li.querySelector('h2').textContent);
   });
   // 駅名標の下に、前の駅と次の駅
   stops.forEach(function (li, i) {
     var adj = document.createElement('p'); adj.className = 'adj'; adj.setAttribute('aria-hidden', 'true');
     var a = document.createElement('span'), b = document.createElement('span');
-    a.textContent = '← ' + (i ? names[i - 1] : '始発'); b.textContent = (names[i + 1] || '建設中') + ' →';
+    a.textContent = '← ' + (i ? names[i - 1] : TX.first); b.textContent = (names[i + 1] || TX.building) + ' →';
     adj.appendChild(a); adj.appendChild(b); li.querySelector('.sign').appendChild(adj);
   });
 
@@ -510,12 +541,12 @@ window.__flat = function () {
     var li = stops[active], pt = spots[active]; if (!li) return;
     burst(pt[0], pt[1], 16, 1.7);
     li.classList.remove('hit'); void li.offsetWidth; li.classList.add('hit');
-    say(names[active] + ' に到着'); bell();
+    say(TX.arrived(names[active])); bell();
   }
   function toot() {   // 列車にさわった
     var u = units[0]; bump = 1;
     if (u.p) burst(u.p.x, u.p.y - 14, 14, 1.5);
-    say('ポーーーッ'); whistle();
+    say(TX.toot); whistle();
   }
   function go(i) {
     if (i === active) return;
@@ -526,7 +557,7 @@ window.__flat = function () {
     stops.forEach(function (li, k) { li.classList.toggle('on', k === i); });
     document.documentElement.style.setProperty('--c', getComputedStyle(stops[i]).getPropertyValue('--sc').trim() || '#4FB3FF');
     if (calm) { L = target; draw(true); say(names[i]); return; }
-    say((first ? '発車します。次は ' : 'まもなく ') + names[i]); if (!first) whistle();
+    say((first ? TX.depart : TX.soon) + names[i]); if (!first) whistle();
   }
 
   // 画面のまん中に来た駅に、列車が向かう
@@ -562,8 +593,8 @@ window.__flat = function () {
       mine.insertBefore(ln, mine.firstChild);
     }
     mystars.push({ x: x, y: y, st: st, ln: ln });
-    if (mystars.length === 1) say('星を置きました。もうひとつ、どうぞ');
-    else if (mystars.length === 5) say('あなたの星座が、できました');
+    if (mystars.length === 1) say(TX.star);
+    else if (mystars.length === 5) say(TX.made);
     if (mystars.length > 9) { var old = mystars.shift(), nx = mystars[0]; old.st.style.opacity = 0; if (nx.ln) nx.ln.style.opacity = 0; setTimeout(function () { old.st.remove(); if (nx.ln) { nx.ln.remove(); nx.ln = null; } }, 900); }
   });
 
