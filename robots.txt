@@ -1,0 +1,5 @@
+# https://tetra2585.com/ — 検索エンジンと AI の検索、どちらも読んでかまいません
+User-agent: *
+Allow: /
+
+Sitemap: https://tetra2585.com/sitemap.xml
