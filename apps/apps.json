@@ -13,6 +13,11 @@
         "journey"
       ],
       "support": "https://tetra2585.github.io/miveliq/",
+      "page": {
+        "href": "miveliq/",
+        "ja": "くわしい紹介",
+        "en": "How Miveliq works"
+      },
       "ja": {
         "tagline": "顔トレでスマホ時間をコントロール",
         "desc": "つい開いてしまうアプリに、やさしいロックを。笑顔キープなどの顔トレをクリアすると、少しの間だけ使えます。キャラクターのフォーグルが、毎日を応援します。",
@@ -74,6 +79,11 @@
         "calendar"
       ],
       "support": "https://tetra2585.github.io/lovow-legal/",
+      "page": {
+        "href": "lovow/",
+        "ja": "くわしい紹介",
+        "en": "How LOVOW works"
+      },
       "ja": {
         "tagline": "ふたりの約束アプリ",
         "desc": "大切に思っているのに、うまく伝わらない。LOVOW は、その気持ちを「小さな行動」に変えるアプリです。先に宣言して、できた瞬間を Memory として残せます。",
@@ -182,6 +192,11 @@
         "adventure"
       ],
       "support": "https://tetra2585.github.io/toviqu/support.html",
+      "page": {
+        "href": "toviqu/",
+        "ja": "くわしい紹介",
+        "en": "How TOVIQU works"
+      },
       "mascot": "assets/toviqu-mascot.png"
     },
     {
@@ -243,6 +258,11 @@
         "color"
       ],
       "support": "https://tetra2585.github.io/pashlo-legal/support/",
+      "page": {
+        "href": "pashlo/",
+        "ja": "くわしい紹介",
+        "en": "How PASHLO works"
+      },
       "mascot": "assets/pashlo-mascot.png"
     },
     {
@@ -304,6 +324,11 @@
         "result"
       ],
       "support": "https://tetra2585.github.io/unloopiq-legal/support/",
+      "page": {
+        "href": "unloopiq/",
+        "ja": "くわしい紹介",
+        "en": "How UNLOOPIQ works"
+      },
       "mascot": "assets/unloopiq-mascot.png"
     }
   ]

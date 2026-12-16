@@ -13,6 +13,89 @@
 <meta property="og:image" content="https://tetra2585.com/apps/assets/niko/og.jpg">
 <link rel="canonical" href="https://tetra2585.com/apps/">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 構造化データ (検索と AI 検索向け)。apps.json から scripts/build-ld.py が作る。手で直さない -->
+<!-- ld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "tetra2585 iPhone apps",
+ "url": "https://tetra2585.com/apps/",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "item": {
+    "@type": "MobileApplication",
+    "name": "Miveliq",
+    "description": "Unlock apps with face workouts. Put a gentle lock on the apps you keep opening. Clear a quick face workout — like holding a smile — to use them for a little while, with Fogule cheering you on every day.",
+    "operatingSystem": "iOS",
+    "applicationCategory": "MobileApplication",
+    "url": "https://tetra2585.com/apps/miveliq/",
+    "installUrl": "https://apps.apple.com/app/id6823613421",
+    "image": "https://tetra2585.com/apps/icons/miveliq.jpg"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "item": {
+    "@type": "MobileApplication",
+    "name": "LOVOW",
+    "description": "Love in little actions. You care about someone, but it doesn’t always come across. LOVOW turns that feeling into small, real actions: decide what you’ll do, do it, and keep the moment as a Memory.",
+    "operatingSystem": "iOS",
+    "applicationCategory": "MobileApplication",
+    "url": "https://tetra2585.com/apps/lovow/",
+    "installUrl": "https://apps.apple.com/app/id6818636846",
+    "image": "https://tetra2585.com/apps/icons/lovow.jpg"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "item": {
+    "@type": "MobileApplication",
+    "name": "TOVIQU",
+    "description": "A fox guards your phone at work. Distracting apps are sealed automatically during the work hours you set — or everything except the apps you allow. Emergency unlock is always instant, and your focus time powers the Fox Guardian's adventure.",
+    "operatingSystem": "iOS",
+    "applicationCategory": "MobileApplication",
+    "url": "https://tetra2585.com/apps/toviqu/",
+    "installUrl": "https://apps.apple.com/app/id6826421277",
+    "image": "https://tetra2585.com/apps/icons/toviqu.jpg"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "item": {
+    "@type": "MobileApplication",
+    "name": "PASHLO",
+    "description": "The app says “Say cheese!”. PASHLO calls out “Say cheese!” and takes the photo right after the cue. It keeps the moments before and after the shot too, so every photo becomes a short clip — with a Behind the Scenes mode for the bloopers.",
+    "operatingSystem": "iOS",
+    "applicationCategory": "MobileApplication",
+    "url": "https://tetra2585.com/apps/pashlo/",
+    "installUrl": "https://apps.apple.com/app/id6829155970",
+    "image": "https://tetra2585.com/apps/icons/pashlo.jpg"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "item": {
+    "@type": "MobileApplication",
+    "name": "UNLOOPIQ",
+    "description": "Short resets for stuck songs. Song stuck on repeat? Try a one-minute reset: short word, memory and breathing tasks that help you turn your attention back to what you were doing. No account needed, and it works offline.",
+    "operatingSystem": "iOS",
+    "applicationCategory": "MobileApplication",
+    "url": "https://tetra2585.com/apps/unloopiq/",
+    "installUrl": "https://apps.apple.com/app/id6843449904",
+    "image": "https://tetra2585.com/apps/icons/unloopiq.jpg"
+   }
+  }
+ ]
+}
+</script>
+<!-- ld:end -->
 <link rel="icon" href="icons/miveliq.jpg">
 <link rel="apple-touch-icon" href="icons/miveliq.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,6 +386,7 @@
     } else if (a.closest('.follow')) track('follow', { sns: a.textContent.toLowerCase() });
     else if (a.hasAttribute('data-biz')) track('biz', { from: a.getAttribute('data-biz') });
     else if (a.hasAttribute('data-niko')) track('niko', { from: a.getAttribute('data-niko') });
+    else if (a.hasAttribute('data-page')) track('page', { app: a.getAttribute('data-page'), from: 'list' });
   }, true);
   // どこまで読まれたか (章が画面に入ったら 1 回だけ)
   if ('IntersectionObserver' in window) {
@@ -360,6 +444,8 @@
     [el('h3', { text: app.name }), el('p', { cls: 'tagline', text: t.tagline }), el('p', { cls: 'desc', text: t.desc }),
       el('ul', { cls: 'feats' }, (t.feats || []).map(function (f) { return el('li', null, [el('b', { text: f[0], 'aria-hidden': 'true' }), el('span', { text: f[1] })]); })),
       cta, t.price ? el('p', { cls: 'fine', text: t.price }) : null,
+      // くわしい紹介ページ (apps.json の page)。日本語のときは <id>/ja/ へ。来た SNS の印は引き継ぐ
+      app.page ? el('p', { cls: 'fine' }, [el('a', { href: app.page.href + (LANG === 'ja' ? 'ja/' : '') + (campaign !== 'lp' ? '?src=' + campaign : ''), 'data-page': app.id, text: app.page[LANG] || app.page.en })]) : null,
       app.support ? el('p', { cls: 'fine' }, [el('a', { href: app.support, rel: 'noopener', text: fmt(T.support, { name: app.name }) })]) : null
     ].forEach(function (n) { if (n) info.appendChild(n); });
     info.setAttribute('aria-label', app.name);

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNLOOPIQ: short resets for a song stuck in your head | iPhone app</title>
+<meta name="description" content="UNLOOPIQ is an iPhone app for when a song keeps playing in your head. It offers short, quiet tasks that help you shift your attention and get back to what you were doing. No account, no ads.">
+<meta name="theme-color" content="#E6E1F7">
+<link rel="canonical" href="https://tetra2585.com/apps/unloopiq/">
+<link rel="alternate" hreflang="en" href="https://tetra2585.com/apps/unloopiq/">
+<link rel="alternate" hreflang="ja" href="https://tetra2585.com/apps/unloopiq/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tetra2585.com/apps/unloopiq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tetra2585 Apps">
+<meta property="og:title" content="UNLOOPIQ: short resets for a song stuck in your head">
+<meta property="og:description" content="An iPhone app with short, quiet tasks that help you shift your attention when a song keeps playing in your head.">
+<meta property="og:url" content="https://tetra2585.com/apps/unloopiq/">
+<meta property="og:image" content="https://tetra2585.com/apps/assets/unloopiq-lp/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6843449904">
+<link rel="icon" href="../icons/unloopiq.jpg">
+<link rel="apple-touch-icon" href="../icons/unloopiq.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<!-- UNLOOPIQ の英語の紹介ページ。scripts/build-pages.py が pages/unloopiq.json から作る。このファイルは手で直さない。
+     事実は App Store のページを正とする (確認: 2026-12-16、バージョン 1.0.0) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MobileApplication",
+ "@id": "https://tetra2585.com/apps/unloopiq/#app",
+ "name": "UNLOOPIQ",
+ "description": "UNLOOPIQ is an iPhone app for when a song keeps playing over and over in your head (an earworm). It offers short, quiet tasks, such as word and memory puzzles and breathing, that help you shift your attention and get back to what you were doing. Records stay on the device, with no account, no ads and no analytics. It supports everyday coping and does not diagnose or treat any condition.",
+ "url": "https://tetra2585.com/apps/unloopiq/",
+ "installUrl": "https://apps.apple.com/app/id6843449904",
+ "sameAs": "https://apps.apple.com/us/app/id6843449904",
+ "image": "https://tetra2585.com/apps/icons/unloopiq.jpg",
+ "screenshot": [
+  "https://tetra2585.com/apps/assets/unloopiq-home-en.jpg",
+  "https://tetra2585.com/apps/assets/unloopiq-task-en.jpg",
+  "https://tetra2585.com/apps/assets/unloopiq-result-en.jpg"
+ ],
+ "operatingSystem": "iOS 16.4 or later",
+ "availableOnDevice": "iPhone",
+ "applicationCategory": "HealthApplication",
+ "softwareVersion": "1.0.0",
+ "contentRating": "9+",
+ "author": {
+  "@type": "Person",
+  "name": "KEISUKE TOMONAGA",
+  "url": "https://tetra2585.com/"
+ },
+ "featureList": [
+  "One tap to start: Open the app and tap \"Reset now\".",
+  "15 short programs: Word and memory puzzles, mental math, reading and short stories.",
+  "Breathing and sound: Breathing, grounding in your senses, and calm ambient sound.",
+  "Letting the music be: A program for letting the song be, without trying to push it out.",
+  "Silent options: Tasks without sound for public places.",
+  "Low-light mode: A darker screen for bedtime.",
+  "Records on your device: Suggestions are calculated on your device too.",
+  "English and Japanese: The app is available in both languages."
+ ],
+ "inLanguage": [
+  "en",
+  "ja"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is UNLOOPIQ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "UNLOOPIQ is an iPhone app for when a song keeps playing over and over in your head. It offers short, quiet tasks that help you shift your attention and get back to what you were doing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it make the song stop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "UNLOOPIQ does not promise that. It supports everyday coping by giving your attention somewhere else to go, and results vary from person to person."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a reset take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Quick course takes one minute. It starts with one tap, with no sign-up and no setup."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it in public or at night?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. There are silent options for public places and a low-light mode for bedtime."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my data collected?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Records are kept only on your device, and suggestions are calculated on your device too. There is no account, no ads and no analytics."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do Pro and Plus add?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pro is a one-time purchase that unlocks all 15 programs, the fixed courses and custom courses. Plus is a subscription that adds personal courses, detailed insights and new content packs. The Quick course, two core programs and the acceptance reset need no purchase."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is UNLOOPIQ a medical app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. UNLOOPIQ does not diagnose or treat any condition. If an earworm affects your sleep or daily life for a long time, please talk to a medical professional."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which iPhones are supported?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "UNLOOPIQ is made for iPhone and requires iOS 16.4 or later. The app is available in English and Japanese."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "tetra2585",
+   "item": "https://tetra2585.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "iPhone apps",
+   "item": "https://tetra2585.com/apps/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "UNLOOPIQ",
+   "item": "https://tetra2585.com/apps/unloopiq/"
+  }
+ ]
+}
+</script>
+<style>
+  /* 見た目の約束は一覧ページ (02 の駅) と同じ: 濃い紺の太い線、ずらした影、紙の白。色はアプリごと (pages/*.json の color)。
+     動きは付けない (読み込みを軽くし、本文をすぐ読めるようにするため) */
+  :root {
+    --paper: #FFFDF4; --ink: #1B1840; --ac: #5CC8E8; --mist: #E6E1F7; --chip: #C6B9EC; --red: #FF5A4E;
+    --line: 3px solid var(--ink);
+    --font: "Zen Maru Gothic", ui-rounded, -apple-system, "Segoe UI", sans-serif;
+    --disp: "Dela Gothic One", "Zen Maru Gothic", ui-rounded, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.65; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1040px, 100% - 40px); margin: 0 auto; }
+  h1, h2 { font-family: var(--disp); font-weight: 400; line-height: 1.2; margin: 0; letter-spacing: 0; }
+  h1 { font-size: clamp(31px, 5.6vw, 54px); }
+  h2 { font-size: clamp(24px, 3.6vw, 34px); }
+  h3 { font-size: 19px; font-weight: 900; line-height: 1.35; margin: 0; }
+  p { margin: 0; }
+  section { padding: clamp(48px, 8vw, 88px) 0; }
+  .lead { max-width: 34em; }
+  h2 + .lead { margin-top: 14px; }
+  .top { padding: 16px 0; }
+  .top .wrap { font-size: 14.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .switch { flex: none; padding: 4px 14px; border: 2px solid var(--ink); border-radius: 999px; text-decoration: none; }
+  /* 日本語は、文節の途中で折り返さない */
+  html[lang="ja"] :is(h1, h2, h3, .deal) { word-break: auto-phrase; line-break: strict; }
+  html[lang="ja"] h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.3; }
+  .crumbs { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .45; }
+  .hero { background: var(--mist); border-top: var(--line); border-bottom: var(--line); padding: clamp(36px, 6vw, 72px) 0 clamp(44px, 7vw, 80px); overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .name { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 19px; margin-bottom: 18px; }
+  .name img { width: 52px; height: 52px; border-radius: 13px; border: var(--line); }
+  .name small { display: block; font-size: 13.5px; font-weight: 700; opacity: .7; }
+  .hero .lead { margin-top: 18px; font-size: clamp(17px, 2vw, 19px); }
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 28px; border-radius: 999px; border: var(--line); background: var(--ink); color: #fff; text-decoration: none; font-weight: 900; font-size: 17.5px; box-shadow: 0 6px 0 var(--red); transition: transform .12s, box-shadow .12s; }
+  .cta:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--red); }
+  .cta:active { transform: translateY(6px); box-shadow: 0 0 0 var(--red); }
+  .cta svg { width: 20px; height: 20px; flex: none; }
+  .hero .cta { margin-top: 28px; }
+  .fine { margin-top: 18px; font-size: 14.5px; max-width: 36em; }
+  .shot { border: var(--line); border-radius: 30px; box-shadow: 9px 9px 0 var(--ink); background: #fff; overflow: hidden; }
+  .hero-art { position: relative; width: min(300px, 78%); margin: 0 auto; }
+  /* このアプリのいちばんの約束を、切符のように出す */
+  .deal { position: absolute; left: -22%; bottom: 9%; max-width: 110%; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--chip); border: var(--line); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-4deg); font-weight: 900; line-height: 1.2; font-size: 13.5px; }
+  .deal b { display: block; font-family: var(--disp); font-weight: 400; font-size: 25px; line-height: 1.15; white-space: nowrap; }
+  .deal i { font-style: normal; font-size: 22px; }
+  .deal.one { font-size: 16.5px; padding: 12px 18px; }
+  .mascot { position: absolute; right: -19%; top: -7%; width: 40%; }
+  .steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps .shot { width: 100%; max-width: 260px; border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
+  .steps h3 { margin-top: 22px; display: flex; align-items: center; gap: 10px; }
+  .steps h3::before { content: counter(step); flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: var(--line); border-radius: 50%; background: var(--ac); font-family: var(--disp); font-weight: 400; font-size: 16px; }
+  .steps p { margin-top: 8px; font-size: 16px; }
+  .tinted { background: var(--mist); border-top: var(--line); border-bottom: var(--line); }
+  .feats { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 64px); }
+  .feats li { padding: 18px 0; border-top: 2px solid rgba(27, 24, 64, .22); }
+  .feats p { margin-top: 5px; font-size: 16px; }
+  /* プライバシー・料金 (読みやすさを優先して、飾らない) */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 80px); }
+  .plain { margin: 18px 0 0; padding-left: 1.15em; }
+  .plain li { margin-top: 10px; }
+  .note { margin-top: 18px; font-size: 15px; }
+  .faq { margin-top: 30px; border-top: var(--line); max-width: 780px; }
+  .faq details { border-bottom: var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 18px 44px 18px 0; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: var(--disp); font-size: 24px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { padding: 0 0 20px; max-width: 40em; }
+  .last { text-align: center; }
+  .last .lead, .last .fine { margin-left: auto; margin-right: auto; }
+  .last .cta { margin-top: 26px; }
+  footer { border-top: var(--line); padding: 28px 0 44px; font-size: 14.5px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 700; }
+  footer p { margin-top: 16px; max-width: 46em; opacity: .85; }
+  @media (max-width: 760px) {
+    body { font-size: 16.5px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-art { width: min(250px, 66%); margin-top: 14px; }
+    .deal { left: -26%; max-width: 135%; }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .steps li { display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 18px; align-items: center; }
+    .steps .shot { grid-row: span 2; max-width: 100%; border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
+    .steps h3 { margin-top: 0; align-self: end; }
+    .steps p { align-self: start; }
+    .feats, .two { grid-template-columns: 1fr; }
+    .cta { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs">
+  <li><a href="/">tetra2585</a></li>
+  <li><a href="/apps/?app=unloopiq&amp;lang=en" data-keep-src>iPhone apps</a></li>
+  <li aria-current="page">UNLOOPIQ</li>
+</ol></nav>
+<a class="switch" href="ja/" hreflang="ja" lang="ja" data-keep-src>日本語</a>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <div>
+      <p class="name"><img src="../icons/unloopiq.jpg" alt="" width="52" height="52"><span>UNLOOPIQ<small>iPhone app</small></span></p>
+      <h1>A song stuck in your head? Try a one-minute reset.</h1>
+      <p class="lead">UNLOOPIQ is an iPhone app for when a song keeps playing over and over in your head. It offers short, quiet tasks that help you shift your attention and get back to what you were doing.</p>
+      <a class="cta" data-store="hero" href="https://apps.apple.com/app/apple-store/id6843449904?pt=128537158&amp;ct=unloopiq-lp&amp;mt=8" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>View on the App Store</a>
+      <p class="fine">For iPhone with iOS 16.4 or later. The one-minute Quick course needs no purchase, no sign-up and no setup.</p>
+    </div>
+    <div class="hero-art">
+      <img class="shot" src="../assets/unloopiq-home-en.jpg" alt="UNLOOPIQ home screen with the button Start a reset and the courses Quick, Standard, Night and Silent" width="540" height="1174">
+      <img class="mascot" src="../assets/unloopiq-mascot.png" alt="Ril, the UNLOOPIQ character" width="520" height="498">
+      <p class="deal"><span><b>1 tap</b>to start</span><i aria-hidden="true">→</i><span><b>1 min</b>Quick course</span></p>
+    </div>
+  </div></div>
+
+  <section id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Open the app and you are three steps from done.</p>
+    <ol class="steps">
+      <li>
+        <img class="shot" src="../assets/unloopiq-home-en.jpg" alt="Home screen with a large Start a reset button" width="540" height="1174" loading="lazy">
+        <h3>Tap &quot;Reset now&quot;</h3>
+        <p>The one-minute Quick course starts right away, with no sign-up and no setup.</p>
+      </li>
+      <li>
+        <img class="shot" src="../assets/unloopiq-task-en.jpg" alt="A word task asking what a word says backwards, with four choices and a timer" width="540" height="1174" loading="lazy">
+        <h3>Do a short task</h3>
+        <p>Word and memory puzzles, mental math, reading, breathing or calm ambient sound. Each task gives your attention somewhere else to go.</p>
+      </li>
+      <li>
+        <img class="shot" src="../assets/unloopiq-result-en.jpg" alt="End of session screen where recording a result is optional" width="540" height="1174" loading="lazy">
+        <h3>Note how it went, or skip</h3>
+        <p>After a reset you can record how it went, or go back without answering. Records are kept only on your device.</p>
+      </li>
+    </ol>
+  </div></section>
+
+  <section id="features" class="tinted"><div class="wrap">
+    <h2>Main features</h2>
+    <ul class="feats">
+      <li><h3>One tap to start</h3><p>Open the app and tap &quot;Reset now&quot;.</p></li>
+      <li><h3>15 short programs</h3><p>Word and memory puzzles, mental math, reading and short stories.</p></li>
+      <li><h3>Breathing and sound</h3><p>Breathing, grounding in your senses, and calm ambient sound.</p></li>
+      <li><h3>Letting the music be</h3><p>A program for letting the song be, without trying to push it out.</p></li>
+      <li><h3>Silent options</h3><p>Tasks without sound for public places.</p></li>
+      <li><h3>Low-light mode</h3><p>A darker screen for bedtime.</p></li>
+      <li><h3>Records on your device</h3><p>Suggestions are calculated on your device too.</p></li>
+      <li><h3>English and Japanese</h3><p>The app is available in both languages.</p></li>
+    </ul>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div id="privacy">
+      <h2>Privacy</h2>
+      <ul class="plain">
+        <li>Records are kept only on your device.</li>
+        <li>Suggestions are calculated on your device.</li>
+        <li>No account, no ads, no analytics.</li>
+      </ul>
+      <p class="note">Read the full <a href="https://tetra2585.github.io/unloopiq-legal/en/privacy/" rel="noopener">Privacy Policy</a>.</p>
+    </div>
+    <div id="pricing">
+      <h2>Pricing</h2>
+      <ul class="plain">
+        <li>The Quick course, two core programs and the acceptance reset need no purchase.</li>
+        <li>Pro is a one-time purchase. It unlocks all 15 programs, the fixed courses and custom courses.</li>
+        <li>Plus is a subscription. It adds personal courses, detailed insights and new content packs.</li>
+        <li>Prices are shown on the App Store and in the app before you buy.</li>
+      </ul>
+      <p class="note">Purchases are charged to your Apple ID. Manage or cancel a subscription in iPhone Settings → Apple ID → Subscriptions. See the <a href="https://tetra2585.github.io/unloopiq-legal/en/terms/" rel="noopener">Terms of Use</a>.</p>
+    </div>
+  </div></section>
+
+  <section id="faq" class="tinted"><div class="wrap">
+    <h2>Questions and answers</h2>
+    <div class="faq">
+      <details open><summary><h3>What is UNLOOPIQ?</h3></summary><p>UNLOOPIQ is an iPhone app for when a song keeps playing over and over in your head. It offers short, quiet tasks that help you shift your attention and get back to what you were doing.</p></details>
+      <details><summary><h3>Will it make the song stop?</h3></summary><p>UNLOOPIQ does not promise that. It supports everyday coping by giving your attention somewhere else to go, and results vary from person to person.</p></details>
+      <details><summary><h3>How long does a reset take?</h3></summary><p>The Quick course takes one minute. It starts with one tap, with no sign-up and no setup.</p></details>
+      <details><summary><h3>Can I use it in public or at night?</h3></summary><p>Yes. There are silent options for public places and a low-light mode for bedtime.</p></details>
+      <details><summary><h3>Is my data collected?</h3></summary><p>Records are kept only on your device, and suggestions are calculated on your device too. There is no account, no ads and no analytics.</p></details>
+      <details><summary><h3>What do Pro and Plus add?</h3></summary><p>Pro is a one-time purchase that unlocks all 15 programs, the fixed courses and custom courses. Plus is a subscription that adds personal courses, detailed insights and new content packs. The Quick course, two core programs and the acceptance reset need no purchase.</p></details>
+      <details><summary><h3>Is UNLOOPIQ a medical app?</h3></summary><p>No. UNLOOPIQ does not diagnose or treat any condition. If an earworm affects your sleep or daily life for a long time, please talk to a medical professional.</p></details>
+      <details><summary><h3>Which iPhones are supported?</h3></summary><p>UNLOOPIQ is made for iPhone and requires iOS 16.4 or later. The app is available in English and Japanese.</p></details>
+    </div>
+  </div></section>
+
+  <section class="last"><div class="wrap">
+    <h2>Try a one-minute reset</h2>
+    <p class="lead">Next time a song will not leave your head, open UNLOOPIQ and tap &quot;Reset now&quot;.</p>
+    <a class="cta" data-store="footer" href="https://apps.apple.com/app/apple-store/id6843449904?pt=128537158&amp;ct=unloopiq-lp&amp;mt=8" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>View on the App Store</a>
+    <p class="fine">The one-minute Quick course needs no purchase, no sign-up and no setup.</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="UNLOOPIQ links">
+    <a href="https://tetra2585.github.io/unloopiq-legal/support/" rel="noopener">UNLOOPIQ support</a>
+    <a href="https://tetra2585.github.io/unloopiq-legal/en/privacy/" rel="noopener">Privacy Policy</a>
+    <a href="https://tetra2585.github.io/unloopiq-legal/en/terms/" rel="noopener">Terms of Use</a>
+    <a href="/apps/?lang=en" data-keep-src>All tetra2585 apps</a>
+  </nav>
+  <p>UNLOOPIQ supports everyday coping. It does not diagnose or treat any condition, and results vary from person to person. If an earworm affects your sleep or daily life for a long time, please talk to a medical professional. UNLOOPIQ is made by KEISUKE TOMONAGA (tetra2585), an indie developer.</p>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  // 集計は一覧ページ (../index.html) と同じ作り。同じ GA4 のプロパティへ送る。手元 (localhost) では送らず、中身はコンソールの __track で見られる
+  var ANALYTICS = { ga4: 'G-DWNQFYECS1' }, APP = 'unloopiq';
+  var SOURCES = ['tiktok', 'instagram', 'youtube', 'x', 'threads', 'share', 'igads', 'fbads', 'tiktokads', 'ytads'];
+  var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+  var known = SOURCES.indexOf(src) >= 0, campaign = known ? src : 'lp';
+  // App Store の印 (ct=)。このページからは unloopiq-lp、SNS の印つきで来たら unloopiq-lp-tiktok のようにして、一覧ページ (lp / tiktok …) と分ける
+  var ct = known ? APP + '-lp-' + src : APP + '-lp';
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname), trackLog = window.__track = [];
+  function track(name, data) {
+    data = data || {}; data.src = campaign;
+    trackLog.push([name, data]);
+    if (!LOCAL && window.gtag) window.gtag('event', name, data);
+  }
+  if (!LOCAL) {
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', ANALYTICS.ga4);
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ANALYTICS.ga4; document.head.appendChild(s);
+  }
+  [].forEach.call(document.querySelectorAll('a[data-store]'), function (a) {
+    a.href = a.href.replace(/ct=[^&]*/, 'ct=' + ct);
+    a.addEventListener('click', function () { track('store', { app: APP, from: APP + '-lp-' + a.getAttribute('data-store') }); });
+  });
+  // 一覧ページへ戻るリンクには、来た SNS の印を引き継ぐ
+  if (known) [].forEach.call(document.querySelectorAll('a[data-keep-src]'), function (a) { a.href += (a.href.indexOf('?') >= 0 ? '&' : '?') + 'src=' + src; });
+  track('visit', { lang: 'en', app: APP, from: APP + '-lp' });
+})();
+</script>
+</body>
+</html>
