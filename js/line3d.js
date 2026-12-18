@@ -9,7 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // u は、駅の位置。最初の線路 (01・02 まで) の長さを 1 とした割合。駅を足すときは、線路の点も先へ足す
 const STOPS = [
-  { no: '01', name: '採用コンテンツ制作', desc: '募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。', go: 'サービス内容・料金のご案内', href: '/recruitment/', color: '#FFD98A', u: .30 },
+  { no: '01', name: '採用コンテンツ制作', desc: '募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。', go: 'サービス内容・料金のご案内', href: '/recruitment/', also: { text: '小さな業務ソフト（派遣年報ノート）', href: '/saas/' }, color: '#FFD98A', u: .30 },   // also = 同じ駅の 2 つめのサービス
   { no: '02', name: 'iPhone アプリ', desc: '毎日を、ちょっとやさしくする iPhone アプリの一覧です。', go: 'アプリ一覧を見る', href: '/apps/', color: '#4FB3FF', u: .62 },
   { no: '03', name: 'テトラニコ', desc: 'tetra2585 の公式ナビゲーター。自己紹介、ダンス、AR。', go: 'テトラニコに会う', href: '/niko/', color: '#C9A6FF', u: .94 },
   { no: '+', name: 'この先、建設中', desc: '新しい駅を、つくっています。', go: '', href: '', color: '#A9BAD8', u: 1.26 }
@@ -20,7 +20,7 @@ const EN = (() => { const fixed = (window.__tl3d || {}).lang; if (fixed) return 
   try { const v = localStorage.getItem('apps-lang'); if (v === 'ja' || v === 'en') return v === 'en'; } catch (e) {}
   return (navigator.language || 'en').toLowerCase().indexOf('ja') !== 0; })();
 if (EN) [
-  { name: 'Recruitment Content', desc: 'Custom recruiting pages and web content that lets applicants try the job, built for each role.', go: 'Services and pricing (Japanese)' },
+  { name: 'Recruitment Content', desc: 'Custom recruiting pages and web content that lets applicants try the job, built for each role.', go: 'Services and pricing (Japanese)', also: { text: 'Small business software (Japanese)', href: '/saas/' } },
   { name: 'iPhone Apps', desc: 'Small iPhone apps for kinder days.', go: 'See the apps' },
   { name: 'Tetra Niko', desc: 'The official navigator of tetra2585. Intro, dance and AR.', go: 'Meet Tetra Niko' },
   { name: 'Under construction', desc: 'A new station is being built.' }
@@ -553,6 +553,7 @@ function showCard(i) {
   const st = STOPS[i]; document.documentElement.style.setProperty('--sc', st.color);
   $('c-no').textContent = st.no; $('c-name').textContent = st.name; $('c-desc').textContent = st.desc;
   const go = $('c-go'); go.hidden = !st.href; go.textContent = st.go + ' ▶'; go.href = st.href || '#';
+  const also = $('c-also'); if (also) { also.hidden = !st.also; if (st.also) { also.textContent = st.also.text; also.href = st.also.href; } }
   card.classList.add('on'); $('hint').classList.add('off'); $('title').classList.add('off');
 }
 const dotBtns = STOPS.map((st, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', st.color); b.setAttribute('aria-label', T.goTo(st)); b.innerHTML = '<i></i>'; b.addEventListener('click', () => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * i / (STOPS.length - 1), behavior: REDUCED ? 'auto' : 'smooth' })); $('dots').appendChild(b); return b; });

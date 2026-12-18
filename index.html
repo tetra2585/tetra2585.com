@@ -172,6 +172,9 @@
   .xcard p.xd { margin: 0 0 14px; font-size: 15px; line-height: 1.75; color: var(--sub); }
   .xgo { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 900; font-size: 16px; color: #1B1405; background: var(--sc); }
   .xgo[hidden] { display: none; }
+  /* 同じ駅の 2 つめのサービスへの、小さなリンク (/js/line3d.js の STOPS の also) */
+  .xalso, .also { display: block; width: fit-content; margin-top: 12px; font-weight: 700; font-size: 14px; color: var(--sc); text-underline-offset: 4px; }
+  .xalso[hidden] { display: none; }
   .xhint { bottom: max(18px, env(safe-area-inset-bottom)); padding: 0 16px; text-align: center; font-size: 13px; line-height: 1.7; color: var(--sub); transition: opacity .4s; }
   .xhint.off { opacity: 0; }
   .xhint small { display: block; margin-top: 4px; font-size: 11.5px; opacity: .8; }
@@ -225,6 +228,7 @@
       <h2 id="x-c-name"></h2>
       <p class="xd" id="x-c-desc"></p>
       <a class="xgo" id="x-c-go" href="#"></a>
+      <a class="xalso" id="x-c-also" href="#" hidden></a>
     </div>
   </div>
   <div class="xui xhint" id="x-hint"><span data-en="Scroll to the next station. Tap the sky or the train.">スクロールで、次の駅へ。夜空と列車は、タップできます。</span><small>© 2026 KEISUKE TOMONAGA　<a href="/?flat=1" data-en="Text version">文字で見る</a></small></div>
@@ -257,6 +261,7 @@
         <p class="en">FOR BUSINESS</p>
         <p class="what" data-en="Custom recruiting pages and web content that lets applicants try the job, built for each role.">募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。</p>
         <a class="go" href="/recruitment/" data-en="Services and pricing (Japanese)&lt;i&gt;&lt;/i&gt;">サービス内容・料金のご案内<i></i></a>
+        <a class="also" href="/saas/" data-en="Small business software (Japanese)">小さな業務ソフト（派遣年報ノート）</a>
       </div>
     </li>
     <li class="stop" style="--sc:#4FB3FF">
