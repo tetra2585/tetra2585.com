@@ -350,7 +350,7 @@
     en: { arrive: 'Arrived at 02 iPhone Apps', h1: 'The Toy Box Star', station: 'iPhone Apps station', lead: 'Small iPhone apps for kinder days, made by one indie developer.', listTitle: 'Pick a house',
       cta: 'View on the App Store', saw: 'The app from the video: {name} ↓', footer: 'Apps for iPhone', support: '{name} support', shot: '{name} screen {n}', prevApp: 'Previous app', nextApp: 'Next app',
       nextTitle: 'On to the next star', s3Name: '03 The Stage Star', s1Name: '01 The Workshop Star', aboutSay: "I'm Tetra Niko, the official guide for tetra2585.\nI show you indie apps: short, real screens, no fluff.", nikoGo: 'Meet Tetra Niko', nikoFoot: 'Tetra Niko (Station 03)',
-      bizTitle: 'For business', bizLine: 'Recruiting content and small business software for companies.', bizGo: 'See the services (in Japanese)' }
+      bizTitle: 'For business', bizLine: 'Recruiting content and small business software for companies.', bizGo: 'See the services' }
   };
 
   var params = new URLSearchParams(location.search);
@@ -500,6 +500,7 @@
     LANG = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = TEXT[lang][n.getAttribute('data-t')]; });
+    var bz = document.getElementById('biz'); if (bz) bz.href = 'https://tetra2585.com/business/' + (lang === 'en' ? 'en/' : '');   // 法人向けサービスの一覧は、言葉ごとにページがある
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     // 立体の列車は、到着の案内を日本語で書きこむ。英語のときは、書きこませない
     document.querySelector('.arrive span').id = lang === 'ja' ? 'x-say' : 'arrive-say';
@@ -528,7 +529,7 @@
     var links = $('links'); links.textContent = '';
     APPS.forEach(function (app) { if (app.support) links.appendChild(el('a', { href: app.support, text: fmt(TEXT[lang].support, { name: app.name }) })); });
     links.appendChild(el('a', { href: '/niko/', 'data-niko': 'footer', text: TEXT[lang].nikoFoot }));
-    links.appendChild(el('a', { href: 'https://tetra2585.com/business/', 'data-biz': 'footer', rel: 'noopener', text: TEXT[lang].bizTitle }));
+    links.appendChild(el('a', { href: 'https://tetra2585.com/business/' + (lang === 'en' ? 'en/' : ''), 'data-biz': 'footer', rel: 'noopener', text: TEXT[lang].bizTitle }));
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {

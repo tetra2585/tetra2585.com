@@ -20,7 +20,7 @@ const EN = (() => { const fixed = (window.__tl3d || {}).lang; if (fixed) return 
   try { const v = localStorage.getItem('apps-lang'); if (v === 'ja' || v === 'en') return v === 'en'; } catch (e) {}
   return (navigator.language || 'en').toLowerCase().indexOf('ja') !== 0; })();
 if (EN) [
-  { name: 'Business Services', desc: 'Recruiting content and small business software for companies.', go: 'See the services (Japanese)' },
+  { name: 'Business Services', desc: 'Recruiting content and small business software for companies.', go: 'See the services', href: '/business/en/' },
   { name: 'iPhone Apps', desc: 'Small iPhone apps for kinder days.', go: 'See the apps' },
   { name: 'Tetra Niko', desc: 'The official navigator of tetra2585. Intro, dance and AR.', go: 'Meet Tetra Niko' },
   { name: 'Under construction', desc: 'A new station is being built.' }

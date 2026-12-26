@@ -262,7 +262,7 @@
         <h2 data-en="Business Services">法人向けサービス</h2>
         <p class="en">FOR BUSINESS</p>
         <p class="what" data-en="Recruiting content and small business software for companies.">採用コンテンツ制作と、小さな業務ソフトの販売をご案内しています。</p>
-        <a class="go" href="/business/" data-en="See the services (Japanese)&lt;i&gt;&lt;/i&gt;">サービスの一覧を見る<i></i></a>
+        <a class="go" href="/business/" data-en-href="/business/en/" data-en="See the services&lt;i&gt;&lt;/i&gt;">サービスの一覧を見る<i></i></a>
       </div>
     </li>
     <li class="stop" style="--sc:#4FB3FF">
@@ -297,8 +297,9 @@
   var en = document.documentElement.lang === 'en';
   if (en) {
     [].forEach.call(document.querySelectorAll('[data-en]'), function (e) { e.innerHTML = e.getAttribute('data-en'); });
+    [].forEach.call(document.querySelectorAll('[data-en-href]'), function (e) { e.setAttribute('href', e.getAttribute('data-en-href')); });
     [].forEach.call(document.querySelectorAll('[data-en-label]'), function (e) { e.setAttribute('aria-label', e.getAttribute('data-en-label')); });
-    var d = document.querySelector('meta[name="description"]'); if (d) d.content = 'The site of tetra2585 (KEISUKE TOMONAGA): recruitment content for companies and iPhone apps.';
+    var d = document.querySelector('meta[name="description"]'); if (d) d.content = 'The site of tetra2585 (KEISUKE TOMONAGA): services for companies and iPhone apps.';
   }
   [].forEach.call(document.querySelectorAll('[data-setlang]'), function (b) {
     var to = en ? 'ja' : 'en'; b.lang = to; b.setAttribute('aria-label', en ? '日本語で見る' : 'View in English');

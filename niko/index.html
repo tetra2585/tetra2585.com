@@ -254,7 +254,7 @@
       voice: 'Hear my voice (17s)', voiceStop: 'Stop', voiceLoad: 'Loading…',
       stageTitle: 'Tap to dance.', tagDance: 'Dance', stageNote: 'Tap Niko. The faster you tap, the faster she dances.',
       arTitle: 'Put Niko in your room.', arNote: 'Through your camera, a life-size Niko stands on your floor. She is 160 cm tall.', arStand: 'Stand', arDance: 'Dance', arSize: 'Tap to open AR. Loads 33–37 MB. Wi-Fi recommended.', arOff: 'AR works in Safari on iPhone or iPad.',
-      follow: 'More in the videos.', nextTitle: 'On to the next star', s2Name: '02 The Toy Box Star', s2Line: 'Small iPhone apps for kinder days.', s1Name: '01 The Workshop Star', s1Line: 'Services for companies (in Japanese).' }
+      follow: 'More in the videos.', nextTitle: 'On to the next star', s2Name: '02 The Toy Box Star', s2Line: 'Small iPhone apps for kinder days.', s1Name: '01 The Workshop Star', s1Line: 'Services for companies.' }
   };
   var LANG = 'ja', face = 'talk', talking = false, voiceEl = null;
   function pickLanguage() {
@@ -267,6 +267,7 @@
   function render(lang) {
     LANG = lang; document.documentElement.lang = lang; var T = TEXT[lang];
     document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = T[n.getAttribute('data-t')]; });
+    var s1 = document.querySelector('a.star.s1'); if (s1) s1.setAttribute('href', '/business/' + (lang === 'en' ? 'en/' : ''));   // 法人向けサービスの一覧は、言葉ごとにページがある
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     // 立体の列車は、到着の案内を日本語で書きこむ。英語のときは、書きこませない
     document.querySelector('.arrive span').id = lang === 'ja' ? 'x-say' : 'arrive-say';
