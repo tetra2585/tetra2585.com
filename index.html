@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>tetra2585</title>
-<meta name="description" content="tetra2585 (KEISUKE TOMONAGA) のサイトです。法人向けの採用コンテンツ制作と、iPhone アプリを案内しています。">
+<meta name="description" content="tetra2585 (KEISUKE TOMONAGA) のサイトです。法人向けのサービスと、iPhone アプリを案内しています。">
 <meta name="theme-color" content="#070C1C">
 <link rel="canonical" href="https://tetra2585.com/">
 <meta property="og:type" content="website">
@@ -175,6 +175,8 @@
   /* 同じ駅の 2 つめのサービスへの、小さなリンク (/js/line3d.js の STOPS の also) */
   .xalso, .also { display: block; width: fit-content; margin-top: 12px; font-weight: 700; font-size: 14px; color: var(--sc); text-underline-offset: 4px; }
   .xalso[hidden] { display: none; }
+  .wipt { display: inline-block; margin: 0 0 0 10px; padding: 1px 9px; border: 1.5px solid var(--sc); color: var(--sc); font-size: 12px; font-weight: 700; line-height: 1.6; vertical-align: 4px; letter-spacing: 0; }
+  p.wipt { margin: 2px 0 8px; }
   .xhint { bottom: max(18px, env(safe-area-inset-bottom)); padding: 0 16px; text-align: center; font-size: 13px; line-height: 1.7; color: var(--sub); transition: opacity .4s; }
   .xhint.off { opacity: 0; }
   .xhint small { display: block; margin-top: 4px; font-size: 11.5px; opacity: .8; }
@@ -221,7 +223,7 @@
   <nav class="xui xdots" id="x-dots" aria-label="駅" data-en-label="Stations"></nav>
   <div class="xui xfps" id="x-fps" hidden></div>
   <div class="xui xboard"><p><i></i><b>TETRA LINE</b><span id="x-say" aria-live="polite" data-en="Departing soon">まもなく、発車します</span></p></div>
-  <div class="xui xtitle" id="x-title" aria-hidden="true"><b data-en="One line,&lt;br&gt;through the stars.">星をめぐる、<br>ひとつの路線。</b><span data-en="We make recruitment content for companies and iPhone apps. Get off at any station you like.">法人向けの採用コンテンツ制作と、iPhone アプリの開発を行っています。気になる駅で、降りてください。</span></div>
+  <div class="xui xtitle" id="x-title" aria-hidden="true"><b data-en="One line,&lt;br&gt;through the stars.">星をめぐる、<br>ひとつの路線。</b><span data-en="We make services for companies and iPhone apps. Get off at any station you like.">法人向けのサービスと、iPhone アプリの開発を行っています。気になる駅で、降りてください。</span></div>
   <div class="xui xdock">
     <div class="xcard" id="x-card">
       <p class="xno"><b id="x-c-no">01</b><span>STATION</span></p>
@@ -247,7 +249,7 @@
   <div class="top">
     <p class="eyebrow">TETRA LINE</p>
     <h1 data-en="One line,&lt;br&gt;through the stars.">星をめぐる、<br>ひとつの路線。</h1>
-    <p class="lead" data-en="We make recruitment content for companies and iPhone apps. Get off at any station you like.">法人向けの採用コンテンツ制作と、iPhone アプリの開発を行っています。気になる駅で、降りてください。</p>
+    <p class="lead" data-en="We make services for companies and iPhone apps. Get off at any station you like.">法人向けのサービスと、iPhone アプリの開発を行っています。気になる駅で、降りてください。</p>
     <p class="hint" id="hint" hidden data-en="Tap the night sky to place a star. You can touch the train, too.">夜空をタップすると、星を置けます。列車にも、さわれます。</p>
   </div>
 
@@ -257,11 +259,10 @@
       <button type="button" class="star"></button>
       <div class="sign">
         <p class="no"><span></span><small>STATION</small></p>
-        <h2 data-en="Recruitment Content">採用コンテンツ制作</h2>
+        <h2 data-en="Business Services">法人向けサービス</h2>
         <p class="en">FOR BUSINESS</p>
-        <p class="what" data-en="Custom recruiting pages and web content that lets applicants try the job, built for each role.">募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。</p>
-        <a class="go" href="/recruitment/" data-en="Services and pricing (Japanese)&lt;i&gt;&lt;/i&gt;">サービス内容・料金のご案内<i></i></a>
-        <a class="also" href="/saas/" data-en="Small business software (Japanese)">小さな業務ソフト（派遣年報ノート）</a>
+        <p class="what" data-en="Recruiting content and small business software for companies.">採用コンテンツ制作と、小さな業務ソフトの販売をご案内しています。</p>
+        <a class="go" href="/business/" data-en="See the services (Japanese)&lt;i&gt;&lt;/i&gt;">サービスの一覧を見る<i></i></a>
       </div>
     </li>
     <li class="stop" style="--sc:#4FB3FF">

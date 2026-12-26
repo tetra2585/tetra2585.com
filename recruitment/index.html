@@ -130,6 +130,10 @@
   .bench b { display: block; font-size: 17px; font-weight: 900; }
   .bench span { display: block; font-size: 14px; color: var(--mut); }
   .bench .now b::after { content: "このページ"; margin-left: 10px; padding: 1px 8px; background: var(--brass); color: var(--ink); font-size: 11.5px; vertical-align: 2px; }
+  .bench em, .wip b { display: inline-block; padding: 1px 8px; border: 1.5px solid var(--brass); color: var(--brass); font-style: normal; font-weight: 700; font-size: 11.5px; }
+  .bench em { margin-left: 10px; vertical-align: 2px; }
+  .wip { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14.5px; font-weight: 700; }
+  .wip b { font-size: 13px; padding: 2px 10px; }
   .bench .soon { background: none; opacity: .7; }
 
   /* ここから下は、白い仕様書の紙 */
@@ -186,6 +190,7 @@
   <div class="hero">
     <p class="plate"><b>01</b><span>法人向けサービスの駅<strong>工房の星</strong></span></p>
     <h1><span>TETRA</span>採用コンテンツ制作</h1>
+    <p class="wip"><b>開発中</b>このサービスは、いま開発中です。</p>
     <p class="catch">採用コンテンツを、<br>一社ずつ組み立てます。</p>
     <p class="lead">募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。</p>
     <svg class="draw" viewBox="0 0 390 330" aria-label="採用ページを組み立てている図面">
@@ -329,10 +334,10 @@
 
   <section id="bench">
     <h2>工房の作業台</h2>
-    <p class="sub">この星で制作しているサービスです。</p>
+    <p class="sub">この星のサービスです。<a href="/business/">法人向けサービスの一覧</a></p>
     <ol class="bench">
-      <li class="now"><i>一</i><div><b>採用コンテンツ制作</b><span>採用ページ、仕事体験コンテンツ、セット制作</span></div></li>
-      <li><i>二</i><a href="/saas/"><b>小さな業務ソフト</b><span>ひとつの仕事のための、小さなソフト。派遣年報ノート</span></a></li>
+      <li class="now"><i>一</i><div><b>採用コンテンツ制作<em>開発中</em></b><span>採用ページ、仕事体験コンテンツ、セット制作</span></div></li>
+      <li><i>二</i><a href="/saas/"><b>マイクロSaaS販売</b><span>ひとつの仕事のための、小さな業務ソフト。派遣年報ノート</span></a></li>
     </ol>
   </section>
 
@@ -344,7 +349,7 @@
 </main>
 
 <footer>
-  <nav><a href="/saas/">小さな業務ソフト</a><a href="/apps/">02 おもちゃ箱の星 (iPhone アプリ)</a><a href="/niko/">03 ステージの星 (テトラニコ)</a></nav>
+  <nav><a href="/business/">法人向けサービスの一覧</a><a href="/saas/">マイクロSaaS販売</a><a href="/apps/">02 おもちゃ箱の星 (iPhone アプリ)</a><a href="/niko/">03 ステージの星 (テトラニコ)</a></nav>
   <div>© 2026 KEISUKE TOMONAGA / TETRA 採用コンテンツ制作</div>
   <div><a href="/">tetra2585.com</a></div>
 </footer>

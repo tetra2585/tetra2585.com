@@ -313,7 +313,7 @@
     <i class="no"><img src="assets/niko/face-smile.webp" alt="" width="300" height="336" loading="lazy"></i>
     <div><b data-t="s3Name"></b><span data-t="aboutSay"></span><em data-t="nikoGo"></em></div>
   </a>
-  <a class="star s1" href="https://tetra2585.com/recruitment" data-biz="list" rel="noopener" id="biz">
+  <a class="star s1" href="https://tetra2585.com/business/" data-biz="list" rel="noopener" id="biz">
     <i class="no">01</i>
     <div><b data-t="s1Name"></b><span data-t="bizLine"></span><em data-t="bizGo"></em></div>
   </a>
@@ -346,11 +346,11 @@
     ja: { arrive: '02 iPhone アプリ に到着', h1: 'おもちゃ箱の星', station: 'iPhone アプリの駅', lead: '毎日を、ちょっとやさしくする iPhone アプリ。ひとりで作っています。', listTitle: 'どの家を、のぞく？',
       cta: 'App Store で見る', saw: '動画で見たのは {name} ↓', footer: 'iPhone 向けアプリ', support: '{name} のサポート', shot: '{name} の画面 {n}', prevApp: '前のアプリ', nextApp: '次のアプリ',
       nextTitle: 'となりの星へ', s3Name: '03 ステージの星', s1Name: '01 工房の星', aboutSay: 'テトラニコ。tetra2585 の公式ナビゲーター。\n個人開発のアプリを、短く、実際の画面で、要点だけ案内してる。', nikoGo: 'テトラニコに会う', nikoFoot: 'テトラニコ (03 の駅)',
-      bizTitle: '法人向けサービス', bizLine: '募集職種に合わせて、企業専用の採用ページと、応募者が仕事内容を体験できるWebコンテンツを制作します。', bizGo: 'サービス内容・料金のご案内' },
+      bizTitle: '法人向けサービス', bizLine: '採用コンテンツ制作と、小さな業務ソフトの販売をご案内しています。', bizGo: 'サービスの一覧を見る' },
     en: { arrive: 'Arrived at 02 iPhone Apps', h1: 'The Toy Box Star', station: 'iPhone Apps station', lead: 'Small iPhone apps for kinder days, made by one indie developer.', listTitle: 'Pick a house',
       cta: 'View on the App Store', saw: 'The app from the video: {name} ↓', footer: 'Apps for iPhone', support: '{name} support', shot: '{name} screen {n}', prevApp: 'Previous app', nextApp: 'Next app',
       nextTitle: 'On to the next star', s3Name: '03 The Stage Star', s1Name: '01 The Workshop Star', aboutSay: "I'm Tetra Niko, the official guide for tetra2585.\nI show you indie apps: short, real screens, no fluff.", nikoGo: 'Meet Tetra Niko', nikoFoot: 'Tetra Niko (Station 03)',
-      bizTitle: 'For business', bizLine: 'Custom recruiting pages and web content that lets applicants try the job, made for each company and role.', bizGo: 'Services and pricing (in Japanese)' }
+      bizTitle: 'For business', bizLine: 'Recruiting content and small business software for companies.', bizGo: 'See the services (in Japanese)' }
   };
 
   var params = new URLSearchParams(location.search);
@@ -528,7 +528,7 @@
     var links = $('links'); links.textContent = '';
     APPS.forEach(function (app) { if (app.support) links.appendChild(el('a', { href: app.support, text: fmt(TEXT[lang].support, { name: app.name }) })); });
     links.appendChild(el('a', { href: '/niko/', 'data-niko': 'footer', text: TEXT[lang].nikoFoot }));
-    links.appendChild(el('a', { href: 'https://tetra2585.com/recruitment', 'data-biz': 'footer', rel: 'noopener', text: TEXT[lang].bizTitle }));
+    links.appendChild(el('a', { href: 'https://tetra2585.com/business/', 'data-biz': 'footer', rel: 'noopener', text: TEXT[lang].bizTitle }));
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
