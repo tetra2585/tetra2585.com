@@ -46,6 +46,9 @@
   .sheet { background: var(--paper); color: var(--ink); padding: clamp(22px, 5vw, 40px); box-shadow: 0 10px 0 var(--blue-d); margin-bottom: 34px; }
   .sheet h2 { margin: 0; font-family: var(--disp); font-weight: 800; font-size: clamp(22px, 4.6vw, 28px); line-height: 1.4; }
   .sheet .sum { margin-top: 10px; max-width: 36em; }
+  .sheet .sum + .sum { margin-top: 6px; }
+  .sheet > .sum:first-child { margin-top: 0; }
+  .sheet .price { margin-top: 10px; font-weight: 700; }
   dl { margin: 22px 0 0; display: grid; grid-template-columns: minmax(8.5em, auto) 1fr; border: 1.5px solid var(--rule); }
   dt, dd { margin: 0; padding: 13px 16px; border-top: 1px solid var(--rule); font-size: 15.5px; }
   dt { color: var(--mut); font-weight: 700; background: var(--fill); max-width: 13em; }
@@ -57,6 +60,14 @@
   .sheet .more a.buy small { font-size: 12px; font-weight: 500; opacity: .85; }
   .sheet .more a.buy:hover { filter: brightness(1.15); }
   @media (min-width: 640px) { .sheet .more a.buy { flex: 0 0 auto; min-width: 280px; margin-right: 100%; } }
+  /* できること・できないこと (商品に features / limits があるときだけ) */
+  .sheet h3 { margin: 28px 0 0; font-family: var(--disp); font-weight: 800; font-size: 19px; line-height: 1.5; }
+  .sheet ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .sheet li { padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15.5px; }
+  .sheet li:first-child { border-top: 0; }
+  .sheet .can b { display: block; }
+  .sheet .lim { margin-top: 28px; padding: 16px 18px 8px; border: 2px solid var(--ink); background: #fff; }
+  .sheet .lim h3 { margin-top: 0; }
   .more { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; font-size: 15px; }
   /* 工房の作業台 (法人向けサービスの一覧)。段 = サービス、白い札 = 商品。開発中の段は、塗らずに薄く見せる */
   .bench { list-style: none; margin: 0 0 40px; padding: 0; border: 1.5px solid #fff; }
@@ -118,7 +129,13 @@
       <h3>派遣年報ノート</h3>
       <p>労働者派遣事業報告書（様式第11号）に書く数字を、名簿・派遣契約・月ごとの実績から集計するソフトです。</p>
       <p class="price">1ライセンス 29,800円（税込）</p>
-      <a class="go" href="/saas/#haken-nenpo-note">くわしく見る</a>
+      <a class="go" href="/saas/haken-nenpo-note/">くわしく見る</a>
+    </div>
+    <div class="card">
+      <h3>そうだんカレンダー</h3>
+      <p>相談支援事業所のための、モニタリング月の予定表です。買い切りで、サーバーを使わず、事業所のパソコンの中だけで動きます。</p>
+      <p class="price">1ライセンス 19,800円（税込）。買い切りで、月額はありません。</p>
+      <a class="go" href="/saas/soudan-calendar/">くわしく見る</a>
     </div>
     <a class="all" href="/saas/">業務ソフトの一覧を見る</a>
   </div></li>

@@ -46,6 +46,9 @@
   .sheet { background: var(--paper); color: var(--ink); padding: clamp(22px, 5vw, 40px); box-shadow: 0 10px 0 var(--blue-d); margin-bottom: 34px; }
   .sheet h2 { margin: 0; font-family: var(--disp); font-weight: 800; font-size: clamp(22px, 4.6vw, 28px); line-height: 1.4; }
   .sheet .sum { margin-top: 10px; max-width: 36em; }
+  .sheet .sum + .sum { margin-top: 6px; }
+  .sheet > .sum:first-child { margin-top: 0; }
+  .sheet .price { margin-top: 10px; font-weight: 700; }
   dl { margin: 22px 0 0; display: grid; grid-template-columns: minmax(8.5em, auto) 1fr; border: 1.5px solid var(--rule); }
   dt, dd { margin: 0; padding: 13px 16px; border-top: 1px solid var(--rule); font-size: 15.5px; }
   dt { color: var(--mut); font-weight: 700; background: var(--fill); max-width: 13em; }
@@ -57,6 +60,14 @@
   .sheet .more a.buy small { font-size: 12px; font-weight: 500; opacity: .85; }
   .sheet .more a.buy:hover { filter: brightness(1.15); }
   @media (min-width: 640px) { .sheet .more a.buy { flex: 0 0 auto; min-width: 280px; margin-right: 100%; } }
+  /* できること・できないこと (商品に features / limits があるときだけ) */
+  .sheet h3 { margin: 28px 0 0; font-family: var(--disp); font-weight: 800; font-size: 19px; line-height: 1.5; }
+  .sheet ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .sheet li { padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15.5px; }
+  .sheet li:first-child { border-top: 0; }
+  .sheet .can b { display: block; }
+  .sheet .lim { margin-top: 28px; padding: 16px 18px 8px; border: 2px solid var(--ink); background: #fff; }
+  .sheet .lim h3 { margin-top: 0; }
   .more { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; font-size: 15px; }
   /* 工房の作業台 (法人向けサービスの一覧)。段 = サービス、白い札 = 商品。開発中の段は、塗らずに薄く見せる */
   .bench { list-style: none; margin: 0 0 40px; padding: 0; border: 1.5px solid #fff; }
@@ -105,17 +116,14 @@
 <section class="sheet" id="haken-nenpo-note">
   <h2>Haken Nenpo Note (派遣年報ノート)</h2>
   <p class="sum">Software that totals the figures for Japan&#x27;s Worker Dispatching Business Report (Form No. 11) from your worker roster, dispatch contracts, and monthly records.</p>
-  <dl>
-    <dt>Who it is for</dt><dd>Businesses that operate a worker dispatching business</dd>
-    <dt>Price</dt><dd>1 license: 29,800 yen (tax included)</dd>
-    <dt>System requirements</dt><dd>A Windows or Mac computer with Google Chrome or Microsoft Edge</dd>
-    <dt>Language</dt><dd>The software is in Japanese only.</dd>
-  </dl>
-  <p class="more">
-    <a class="buy" href="https://buy.stripe.com/7sY28t9V63QRaKc99i6Ri00" rel="noopener">Buy<small>Opens the Stripe payment page</small></a>
-    <a href="/saas/haken-nenpo-note/tokushoho/en/">Legal Notice (Act on Specified Commercial Transactions)</a>
-    <a href="mailto:sales@tetra2585.com">Contact</a>
-  </p>
+  <p class="price">1 license: 29,800 yen (tax included)</p>
+  <p class="more"><a class="buy" href="/saas/haken-nenpo-note/en/">See details</a></p>
+</section>
+<section class="sheet" id="soudan-calendar">
+  <h2>Soudan Calendar (そうだんカレンダー)</h2>
+  <p class="sum">A schedule of monitoring months for consultation support offices in Japan&#x27;s disability welfare system. It is a one-time purchase, uses no server, and runs only on the computers in your office.</p>
+  <p class="price">1 license: 19,800 yen (tax included). One-time purchase, no monthly fee.</p>
+  <p class="more"><a class="buy" href="/saas/soudan-calendar/en/">See details</a></p>
 </section>
 </main>
 <footer><div class="wrap">
