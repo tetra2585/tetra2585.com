@@ -28,7 +28,7 @@
    "item": {
     "@type": "MobileApplication",
     "name": "Miveliq",
-    "description": "Unlock apps with face workouts. Put a gentle lock on the apps you keep opening. Clear a quick face workout — like holding a smile — to use them for a little while, with Fogule cheering you on every day.",
+    "description": "Smile to unlock your apps. Lock the apps you keep opening, then earn time to unlock them with quick face workouts — hold a smile for 8 seconds to earn 3 minutes. Fogule cheers you on every day.",
     "operatingSystem": "iOS",
     "applicationCategory": "MobileApplication",
     "url": "https://tetra2585.com/apps/miveliq/",
@@ -394,7 +394,8 @@
     ['apps', 'niko', 'biz'].forEach(function (id) { var n = document.getElementById(id); if (n) reachIO.observe(n); });
   }
 
-  function storeUrl(app) { return 'https://apps.apple.com/app/apple-store/id' + app.storeId + '?pt=' + PROVIDER + '&ct=' + campaign + '&mt=8'; }
+  // 英語の表示のときは、米国のストアのページへ送る
+  function storeUrl(app) { return 'https://apps.apple.com/' + (LANG === 'en' ? 'us/' : '') + 'app/apple-store/id' + app.storeId + '?pt=' + PROVIDER + '&ct=' + campaign + '&mt=8'; }
   function fmt(s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); }
   function el(tag, attrs, children) {
     var n = document.createElement(tag);

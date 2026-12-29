@@ -19,8 +19,8 @@
         "en": "How Miveliq works"
       },
       "ja": {
-        "tagline": "顔トレでスマホ時間をコントロール",
-        "desc": "つい開いてしまうアプリに、やさしいロックを。笑顔キープなどの顔トレをクリアすると、少しの間だけ使えます。キャラクターのフォーグルが、毎日を応援します。",
+        "tagline": "笑顔でアプリのロックを解除",
+        "desc": "つい開いてしまうアプリをロック。笑顔を8秒キープすると3分など、顔のエクササイズ（顔トレ）で使える時間をためて、ロックを解除します。キャラクターのフォーグルが、毎日を応援します。",
         "feats": [
           [
             "🙂",
@@ -35,13 +35,13 @@
             "カメラの映像は iPhone の中だけで処理"
           ]
         ],
-        "price": "年額プランは7日間無料でお試しいただけます",
+        "price": "ご利用には Miveliq Plus（月額または年額）の契約が必要です。年額プランには7日間の無料トライアルがあります（対象の方）",
         "mascotAlt": "フォーグル",
         "niko": "つい開いちゃうアプリは、笑顔で解除。…ニコもやってみた。意外と効く。"
       },
       "en": {
-        "tagline": "Unlock apps with face workouts",
-        "desc": "Put a gentle lock on the apps you keep opening. Clear a quick face workout — like holding a smile — to use them for a little while, with Fogule cheering you on every day.",
+        "tagline": "Smile to unlock your apps",
+        "desc": "Lock the apps you keep opening, then earn time to unlock them with quick face workouts — hold a smile for 8 seconds to earn 3 minutes. Fogule cheers you on every day.",
         "feats": [
           [
             "🙂",
@@ -56,7 +56,7 @@
             "Camera video stays on your iPhone"
           ]
         ],
-        "price": "Try the yearly plan free for 7 days",
+        "price": "Requires a Miveliq Plus subscription (monthly or yearly). 7-day free trial (yearly plan) for eligible users",
         "mascotAlt": "Fogule",
         "niko": "Smile to unlock the apps you keep opening. I tried it. It works."
       },
@@ -85,7 +85,7 @@
         "en": "How LOVOW works"
       },
       "ja": {
-        "tagline": "ふたりの約束アプリ",
+        "tagline": "ふたりの約束を、毎日の行動に",
         "desc": "大切に思っているのに、うまく伝わらない。LOVOW は、その気持ちを「小さな行動」に変えるアプリです。先に宣言して、できた瞬間を Memory として残せます。",
         "feats": [
           [
@@ -101,7 +101,7 @@
             "ふたりの毎日が、カレンダーに積み重なる"
           ]
         ],
-        "price": "無料でダウンロード",
+        "price": "基本の機能は無料で使えます。Premium（任意）で、Memory への写真や Time Letter などが使えます。最初につながった相手も、Premium を一緒に使えます",
         "mascotAlt": "フワリ",
         "niko": "気持ちを「小さな行動」に変える。言うだけより、ずっと伝わる。"
       },
@@ -122,7 +122,7 @@
             "Your days together, filling a calendar"
           ]
         ],
-        "price": "Free download",
+        "price": "The core features are free to use. Premium (optional) adds photos in Memories, Time Letters and more. The first person you connected with can use Premium too",
         "mascotAlt": "Fuwari",
         "niko": "Turn \"I care\" into one small action. It lands better than words."
       },
@@ -154,7 +154,7 @@
             "集中した時間で、キツネの番人と冒険"
           ]
         ],
-        "price": "PRO は最初の1週間無料でお試しいただけます（対象の方のみ）。買い切りプランもあります",
+        "price": "勤務時間の封印などのご利用には TOVIQU PRO が必要です。年額・月額プランは最初の1週間無料でお試しいただけます（対象の方）。買い切りプランもあります",
         "mascotAlt": "キツネの番人",
         "niko": "仕事中のスマホは、キツネが封印。緊急のときは、すぐ解ける。"
       },
@@ -175,7 +175,7 @@
             "Turn focus time into an adventure with the Fox Guardian"
           ]
         ],
-        "price": "Try PRO free for 7 days (eligible users). A lifetime option is also available",
+        "price": "Sealing apps during your work hours requires TOVIQU PRO. The annual and monthly plans start with a 1-week free trial for eligible users. A lifetime purchase is also available",
         "mascotAlt": "the Fox Guardian",
         "niko": "A fox seals your distractions while you work. Emergencies unlock instantly."
       },
@@ -220,7 +220,7 @@
             "撮影・編集・保存は iPhone の中だけ"
           ]
         ],
-        "price": "撮影・編集・保存は無料。Pro の月額プランは7日間無料でお試しいただけます",
+        "price": "撮影・編集・保存は無料で使えます（書き出しにはロゴの透かしが入ります）。Pro（月額は初回7日間無料、または買い切り）で、ロゴなしの書き出しなどが使えます",
         "mascotAlt": "バディ",
         "niko": "「はーい、チーズ！」はアプリが言う。撮る前後まで、1本の作品になる。"
       },
@@ -241,7 +241,7 @@
             "Shooting, editing and saving stay on your iPhone"
           ]
         ],
-        "price": "Shooting, editing and saving are included. Try Pro monthly free for 7 days",
+        "price": "Shooting, editing and saving are free to use, with a watermark on exports. PASHLO Pro (monthly with a 7-day free trial, or a one-time purchase) adds watermark-free export and more",
         "mascotAlt": "Buddy",
         "niko": "The app calls \"Say cheese!\" and keeps the moments around the shot."
       },
