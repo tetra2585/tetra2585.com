@@ -60,6 +60,13 @@
   .sheet .more a.buy small { font-size: 12px; font-weight: 500; opacity: .85; }
   .sheet .more a.buy:hover { filter: brightness(1.15); }
   @media (min-width: 640px) { .sheet .more a.buy { flex: 0 0 auto; min-width: 280px; margin-right: 100%; } }
+  /* お試し版のボタン (saas/<id>/try/index.html を置いた商品だけ)。上の紹介文の下と、購入ボタンの隣に出す */
+  .sheet .more .acts { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 8px; }
+  .sheet .more .acts a.buy { margin: 0; }
+  .sheet .more a.try { flex: 0 0 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 20px; background: #fff; color: var(--blue); border: 2px solid var(--blue); text-decoration: none; border-radius: 4px; font-size: 17px; }
+  .sheet .more a.try small { font-size: 12px; font-weight: 500; color: var(--mut); }
+  .sheet .more a.try:hover { background: var(--fill); }
+  @media (min-width: 640px) { .sheet .more a.try { flex: 0 0 auto; min-width: 280px; } }
   /* できること・できないこと (商品に features / limits があるときだけ) */
   .sheet h3 { margin: 28px 0 0; font-family: var(--disp); font-weight: 800; font-size: 19px; line-height: 1.5; }
   .sheet ul { margin: 8px 0 0; padding: 0; list-style: none; }
@@ -115,6 +122,7 @@
 <section class="sheet">
   <p class="sum">You bill through the Kokuho Rengokai&#x27;s simple input system (簡易入力システム), and you keep your monitoring schedule in Excel or on paper. This is a one-time-purchase schedule made for consultation support offices like that.</p>
   <p class="sum">Enter the period on the recipient certificate, and it works out the monitoring months. It uses no server and runs only on the computers in your office.</p>
+  <p class="more"><a class="try" href="/saas/soudan-calendar/try/">Try without signing up<small>Opens the trial version (Japanese only)</small></a></p>
   <dl>
     <dt>Who it is for</dt><dd>Consultation support offices, such as designated specified consultation support and consultation support for children with disabilities</dd>
     <dt>Price</dt><dd>1 license: 19,800 yen (tax included). One-time purchase, no monthly fee.</dd>
@@ -155,7 +163,9 @@
     </ul>
   </div>
   <p class="more">
+    <span class="acts">
     <a class="buy" href="https://buy.stripe.com/5kQ8wRffq877f0s1GQ6Ri01" rel="noopener">Buy<small>Opens the Stripe payment page</small></a>
+    <a class="try" href="/saas/soudan-calendar/try/">Try without signing up<small>Opens the trial version (Japanese only)</small></a></span>
     <a href="/saas/soudan-calendar/tokushoho/en/">Legal Notice (Act on Specified Commercial Transactions)</a>
     <a href="mailto:sales@tetra2585.com">Contact</a>
   </p>

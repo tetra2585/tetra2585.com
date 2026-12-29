@@ -60,6 +60,13 @@
   .sheet .more a.buy small { font-size: 12px; font-weight: 500; opacity: .85; }
   .sheet .more a.buy:hover { filter: brightness(1.15); }
   @media (min-width: 640px) { .sheet .more a.buy { flex: 0 0 auto; min-width: 280px; margin-right: 100%; } }
+  /* お試し版のボタン (saas/<id>/try/index.html を置いた商品だけ)。上の紹介文の下と、購入ボタンの隣に出す */
+  .sheet .more .acts { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 8px; }
+  .sheet .more .acts a.buy { margin: 0; }
+  .sheet .more a.try { flex: 0 0 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 20px; background: #fff; color: var(--blue); border: 2px solid var(--blue); text-decoration: none; border-radius: 4px; font-size: 17px; }
+  .sheet .more a.try small { font-size: 12px; font-weight: 500; color: var(--mut); }
+  .sheet .more a.try:hover { background: var(--fill); }
+  @media (min-width: 640px) { .sheet .more a.try { flex: 0 0 auto; min-width: 280px; } }
   /* できること・できないこと (商品に features / limits があるときだけ) */
   .sheet h3 { margin: 28px 0 0; font-family: var(--disp); font-weight: 800; font-size: 19px; line-height: 1.5; }
   .sheet ul { margin: 8px 0 0; padding: 0; list-style: none; }
@@ -114,13 +121,16 @@
 </div>
 <section class="sheet">
   <p class="sum">労働者派遣事業報告書（様式第11号）に書く数字を、名簿・派遣契約・月ごとの実績から集計するソフトです。</p>
+  <p class="more"><a class="try" href="/saas/haken-nenpo-note/try/">登録なしで試す<small>お試し版を開きます</small></a></p>
   <dl>
     <dt>対象</dt><dd>労働者派遣事業を行う事業者</dd>
     <dt>価格</dt><dd>1ライセンス 29,800円（税込）</dd>
     <dt>動作環境</dt><dd>Windows または Mac のパソコンで、Google Chrome または Microsoft Edge</dd>
   </dl>
   <p class="more">
+    <span class="acts">
     <a class="buy" href="https://buy.stripe.com/7sY28t9V63QRaKc99i6Ri00" rel="noopener">購入する<small>Stripe の支払いページへ</small></a>
+    <a class="try" href="/saas/haken-nenpo-note/try/">登録なしで試す<small>お試し版を開きます</small></a></span>
     <a href="/saas/haken-nenpo-note/tokushoho/">特定商取引法に基づく表記</a>
     <a href="mailto:sales@tetra2585.com">お問い合わせ</a>
   </p>
